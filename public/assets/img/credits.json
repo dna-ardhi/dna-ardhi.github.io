@@ -1,0 +1,50 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f196687348.webp",
+   "files": [
+    "photo-f196687348-500.webp",
+    "photo-f196687348-960.webp",
+    "photo-f196687348.webp"
+   ],
+   "id": "f196687348",
+   "alt": "Jakarta skyline at dusk from Central Jakarta, Indonesia",
+   "by": "Secretdriver",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jakarta_skyline_at_dusk_from_Central_Jakarta,_Indonesia.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f131523639.webp",
+   "files": [
+    "photo-f131523639-500.webp",
+    "photo-f131523639-960.webp",
+    "photo-f131523639.webp"
+   ],
+   "id": "f131523639",
+   "alt": "Skyline of Kuningan Area, Jakarta",
+   "by": "Muhammad Rasyid Prabowo",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Skyline_of_Kuningan_Area,_Jakarta.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f97179264.webp",
+   "files": [
+    "photo-f97179264-500.webp",
+    "photo-f97179264-960.webp",
+    "photo-f97179264.webp"
+   ],
+   "id": "f97179264",
+   "alt": "Jakarta's skyline from pedestrian crossing",
+   "by": "Shubhi Rofiddinsa",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jakarta%27s_skyline_from_pedestrian_crossing.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
