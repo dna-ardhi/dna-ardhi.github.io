@@ -1,69 +1,277 @@
-import Image from "next/image";
+import type { CSSProperties } from "react";
+import { footer } from "./footer-data";
+import SiteFooter from "./site-footer";
+import { Arrow, CV, EMAIL, GITHUB, GLADCREW, KBI, LINKEDIN } from "./shared";
+import { CODE, WINDOW } from "./fragments";
+
+/* type: software (a developer's portfolio; the work shown is software)
+   deal: hero triptych, nav nav-centre (dealt nav-cards: no photographs for its cards), close close-word,
+   footer footer-statement, rhythm surface-pairs, buttons solid, mark ring, lit ground sky,
+   palette stone-blueprint, type host
+   effect: grain-gradient, the one [data-visual] frame in #stack (held still), behind the four tools and their lines
+   moments: pinned-chapters in #build (re-dealt twice: marquee-row failed the checker at every width;
+   word-highlight's statement screen was cut as dead space in the critique round) */
+
+const css = (o: Record<string, string | number>) => o as CSSProperties;
+
+
+const ayoWrap = {
+  layout: "tree",
+  pulse: "none",
+  alt: "Ayo Wrap branches into the principal configuration, the player configuration and the in-app microsite.",
+  root: {
+    label: "Ayo Wrap",
+    icon: "ui:gift",
+    children: [
+      { label: "Principal config", icon: "ui:sliders-horizontal" },
+      { label: "Player config", icon: "ui:user-cog" },
+      { label: "In-app microsite", icon: "ui:smartphone" },
+    ],
+  },
+};
+
+const gladcrew = {
+  layout: "hub",
+  pulse: "none",
+  alt: "Gladcrew connects KOL management, campaigns, sample shipments and rewards.",
+  center: { label: "Gladcrew", icon: "ui:megaphone" },
+  spokes: [
+    { label: "KOLs", icon: "ui:users" },
+    { label: "Campaigns", icon: "ui:calendar-range" },
+    { label: "Shipments", icon: "ui:package" },
+    { label: "Rewards", icon: "ui:gift" },
+  ],
+};
+
+const stack = [
+  { id: "react", name: "React", side: "Frontend", line: "Next.js and React projects on my GitHub." },
+  { id: "angular", name: "Angular", side: "Frontend", line: "The second framework in my stack, beside React." },
+  { id: "typescript", name: "TypeScript", side: "Frontend and backend", line: "Every Kode Bank Indonesia script, from the source sync to the checks." },
+  { id: "nodejs", name: "Node.js", side: "Backend", line: "Runs the Kode Bank Indonesia build that writes the JSON files." },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <header className="nav nav--centre">
+        <div className="wrap nav__bar">
+          <a className="skip-link" href="#top">Skip to content</a>
+          <a className="nav__logo" href="#top"><span className="mark" data-mark="ring" aria-hidden="true"></span>Dadi Nur Ardhi</a>
+          <nav className="nav__links" aria-label="Main">
+            <div className="nav__item"><a className="nav__link" href="#dataset">Dataset</a></div>
+            <div className="nav__item"><a className="nav__link" href="#work">Work</a></div>
+            <div className="nav__item"><a className="nav__link" href="#experience">Experience</a></div>
+            <div className="nav__item"><a className="nav__link" href="#stack">Stack</a></div>
+          </nav>
+          <div className="nav__actions">
+            <a className="btn btn--primary" href={EMAIL}>Email me about a role</a>
+          </div>
+          <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+          </button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </header>
+
+      <main id="top">
+        <section className="hero hero--triptych" data-enter="" aria-labelledby="hero-h">
+          <div className="wrap"><div className="hero-text grid hero__grid">
+            <div className="span-5">
+              <h1 id="hero-h">Frontend developer in Jakarta</h1>
+              <p className="hero__lead">I&rsquo;m Dadi Nur Ardhi, on the Ayo Toko app since 2022, writing React, Angular and TypeScript. Working in GMT+7, open to full-time remote roles.</p>
+              <div className="btn-row hero__actions"><a className="btn btn--primary" href={EMAIL}>Email me about a role<Arrow /></a></div>
+              <p className="hero__links"><a className="link" href={GITHUB}>GitHub</a><a className="link" href={LINKEDIN}>LinkedIn</a><a className="link" href={CV}>CV</a></p>
+            </div>
+            <div className="ly-collage span-6 start-7" role="img" aria-label="Pieces of the work: the Kode Bank Indonesia JSON and a payout form that reads it, Ayo Wrap in words, the stack and the time zone">
+              <div className="ly-collage__set is-on">
+                <div className="ly-piece pc-code" style={css({ left: "4%", top: "0%", width: "48%" })}>
+                  <span className="pc-tab">v1/by-id/bca.json</span>
+                  <pre>{`{
+  "display_name": "BCA",
+  "bank_code": "014",
+  "bic": "CENAIDJA",
+  "bi_fast": true,
+  "account_number": {
+    "label": "Nomor rekening"
+  },
+  "verified": true
+}`}</pre>
+                </div>
+                <div className="ly-piece pc-card" style={css({ left: "58%", top: "10%", width: "38%" })}>
+                  <b>meta.json</b>
+                  <span className="ln"><span>All</span><em>136</em></span>
+                  <span className="ln"><span>Banks</span><em>127</em></span>
+                  <span className="ln"><span>E-wallets</span><em>9</em></span>
+                  <span className="ln"><span>Verified</span><em>106</em></span>
+                </div>
+                <div className="ly-piece pc-card pc-form" style={css({ left: "48%", top: "58%", width: "48%", height: "38%" })}>
+                  <b>Send a payout</b>
+                  <span className="lbl">Bank or e-wallet</span><span className="field">BCA · 014</span>
+                  <span className="lbl">Nomor rekening</span><span className="field field--empty"></span>
+                </div>
+              </div>
+              <div className="ly-collage__set" aria-hidden="true">
+                <div className="ly-piece pc-card pc-wrap" style={css({ left: "4%", top: "0%", width: "48%", height: "50%" })}>
+                  <small>Ayo Toko app</small>
+                  <strong>Ayo Wrap</strong>
+                  <span>A year in review for the app&rsquo;s users, in the style of Spotify Wrapped.</span>
+                </div>
+                <div className="ly-piece pc-card" style={css({ left: "48%", top: "60%", width: "48%", height: "36%" })}>
+                  <b>My part</b>
+                  <span className="ln"><span>Principal configuration</span></span>
+                  <span className="ln"><span>Player configuration</span></span>
+                  <span className="ln"><span>In-app microsite</span></span>
+                </div>
+                <div className="ly-piece pc-card" style={css({ left: "60%", top: "14%", width: "32%" })}>
+                  <b>Since</b>
+                  <strong className="pc-big">2022</strong>
+                </div>
+              </div>
+              <div className="ly-collage__set" aria-hidden="true">
+                <div className="ly-piece pc-card pc-icons" style={css({ left: "4%", top: "0%", width: "48%" })}>
+                  {/* eslint-disable @next/next/no-img-element */}
+                  <span><img data-icon="react" src="assets/icons/react.svg" alt="" width={24} height={24} loading="lazy" />React</span>
+                  <span><img data-icon="angular" src="assets/icons/angular.svg" alt="" width={24} height={24} loading="lazy" />Angular</span>
+                  <span><img data-icon="typescript" src="assets/icons/typescript.svg" alt="" width={24} height={24} loading="lazy" />TypeScript</span>
+                  <span><img data-icon="nodejs" src="assets/icons/nodejs.svg" alt="" width={24} height={24} loading="lazy" />Node.js</span>
+                  {/* eslint-enable @next/next/no-img-element */}
+                </div>
+                <div className="ly-piece pc-card" style={css({ left: "58%", top: "14%", width: "38%" })}>
+                  <b>Jakarta</b>
+                  <strong className="pc-big">UTC+7</strong>
+                  <span className="lbl">WIB, no daylight saving</span>
+                </div>
+                <div className="ly-piece pc-card" style={css({ left: "48%", top: "62%", width: "48%", height: "34%" })}>
+                  <b>dna-ardhi / kode-bank-indonesia</b>
+                  <span className="lbl">Static JSON on GitHub Pages · MIT licence</span>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </section>
+
+        <section className="section ground-surface" id="dataset" aria-labelledby="dataset-h">
+          <div className="wrap">
+            <div className="grid">
+              <h2 className="span-5" id="dataset-h">Bank codes for 136 Indonesian banks and e-wallets</h2>
+              <div className="span-6 start-7 stack-4">
+                <p>Kode Bank Indonesia gives each bank and e-wallet its 3-digit code and BIC, as static JSON on GitHub Pages, so a payout form needs no server and no API key. MIT licence.</p>
+                <a className="link" href={KBI}>Open the dataset</a>
+              </div>
+            </div>
+            <div className="ui app fill" role="img" aria-label="The all.json list of Indonesian banks and e-wallets beside the open by-id/bca.json record: bank code 014, BIC CENAIDJA, verified" data-ui-pause-host="">
+              <div className="app__pane app__pane--list" dangerouslySetInnerHTML={{ __html: WINDOW }} />
+              <div className="app__pane app__pane--open" data-ui-loop="" dangerouslySetInnerHTML={{ __html: CODE }} />
+            </div>
+          </div>
+        </section>
+
+        {/* pinned-chapters (moments.md): two screens, three steps, one drawn window each; moment.js holds it */}
+        <section className="section" id="build" style={css({ "--h": 2 })} data-moment="pinned-chapters" aria-labelledby="build-h">
+          <div className="wrap mo-pc__grid">
+            <div className="mo-pc__text">
+              <h2 id="build-h">How Kode Bank Indonesia is built</h2>
+              <ol className="mo-pc__steps">
+                <li className="mo-pc__step">
+                  <h3>Fetches 6 public sources</h3>
+                  <p>The sync script reads the BI-FAST, SKNBI and QRIS lists and the OJK bank registers, and keeps each file&rsquo;s SHA-256.</p>
+                  <figure className="mo-pc__visual mo-pc__visual--lit"><div className="ui ui-panel kb-panel" role="img" aria-label="The six sources in meta.json, each updated on 20 November 2026">
+                    <b>meta.json · sources</b>
+                    {["bi-fast", "sknbi", "aspi-qris", "ojk-bank-umum", "ojk-bpr", "ojk-bprs"].map((n) => <span className="ln" key={n}><span>{n}</span><em>2026-11-20</em></span>)}
+                  </div></figure>
+                </li>
+                <li className="mo-pc__step">
+                  <h3>Builds all.json and 136 by-id files</h3>
+                  <p>scripts/build.ts writes all.json, banks.json, ewallets.json, meta.json and one by-id file for each institution.</p>
+                  <figure className="mo-pc__visual mo-pc__visual--lit"><div className="ui ui-panel kb-panel" role="img" aria-label="The files the build writes: all.json with 136 entries, banks.json with 127, ewallets.json with 9, 136 by-id files and meta.json">
+                    <b>v1/</b>
+                    <span className="ln"><span>all.json</span><em>136</em></span>
+                    <span className="ln"><span>banks.json</span><em>127</em></span>
+                    <span className="ln"><span>ewallets.json</span><em>9</em></span>
+                    <span className="ln"><span>by-id/</span><em>136 files</em></span>
+                    <span className="ln"><span>meta.json</span><em>counts</em></span>
+                  </div></figure>
+                </li>
+                <li className="mo-pc__step">
+                  <h3>Runs 3 checks before release</h3>
+                  <p>Ajv validates the output against the JSON schema, then Vitest runs the tests and tsc checks the types.</p>
+                  <figure className="mo-pc__visual mo-pc__visual--lit"><div className="ui ui-panel kb-panel kb-panel--code" role="img" aria-label="The scripts in package.json: validate, test, typecheck and build">
+                    <b>package.json · scripts</b>
+                    <pre>{`"validate": "node scripts/validate.ts",
+"test": "node scripts/build.ts && vitest run",
+"typecheck": "tsc --noEmit",
+"build": "node scripts/build.ts"`}</pre>
+                  </div></figure>
+                </li>
+              </ol>
+            </div>
+            <div className="mo-pc__visuals frame"></div>
+          </div>
+        </section>
+
+        <section className="section" id="work" style={css({ "--hm": 2 })} aria-labelledby="work-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="work-h">Product work. <span className="muted">Ayo Toko&rsquo;s code is the company&rsquo;s, so it is described, not shown.</span></h2>
+            </div>
+            <div className="grid">
+              <article className="card card--row card--open span-6">
+                <h3>Frontend for Ayo Wrap, a year in review</h3>
+                <p>A Spotify Wrapped-style year in review inside the Ayo Toko app. I built the principal and player configuration and the in-app microsite.</p>
+                <div className="panel"><div className="dg" data-diagram={JSON.stringify(ayoWrap)}></div></div>
+              </article>
+              <article className="card card--row card--open span-6">
+                <h3>Gladcrew keeps 4 jobs in one platform</h3>
+                <p>A web platform for influencer marketing: KOL management, campaigns, sample shipments and rewards, live at gladcrew.com.</p>
+                <div className="panel"><div className="dg" data-diagram={JSON.stringify(gladcrew)}></div></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="experience" aria-labelledby="experience-h">
+          <div className="wrap">
+            <div className="grid fill">
+              <div className="span-5 stack-6">
+                <h2 id="experience-h">Experience. <span className="muted">First code in 2021.</span></h2>
+                <ul className="rows">
+                  <li><span className="rows__name">Frontend Developer, Ayo Toko app</span><p>Product work on the app, Ayo Wrap among it.</p><span className="rows__value">2022 to now</span></li>
+                  <li><span className="rows__name">Software Engineer, Batam Software Digital</span><p>The engineering role before Ayo Toko.</p></li>
+                </ul>
+                <a className="link" href={CV}>Read my CV</a>
+              </div>
+              <div className="frame frame--photo frame--fill span-6 start-7 xp-photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="frame__img" src="assets/img/photo-f97179264.webp" srcSet="assets/img/photo-f97179264-500.webp 500w, assets/img/photo-f97179264-960.webp 960w, assets/img/photo-f97179264.webp 1280w" sizes="(max-width: 1023px) 100vw, 70vw" width={1280} height={962} alt="A Jakarta street from a footbridge: traffic between rows of trees, office towers behind" loading="lazy" decoding="async" data-source="stand-in" data-subject="Jakarta" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="stack" aria-labelledby="stack-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="stack-h">React, Angular, TypeScript and Node.js</h2>
+            </div>
+            <div className="frame st-frame fill" data-visual="" data-fx="grain-gradient" data-fx-seed="7" data-fx-params='{"grainMotion":0,"speed":0}' data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}'>
+              <ul className="ui st-list">
+                {stack.map((t) => (
+                  <li className="st-item" key={t.id}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img data-icon={t.id} src={`assets/icons/${t.id}.svg`} alt="" width={40} height={40} loading="lazy" />
+                    <span className="st-name"><b>{t.name}</b><small>{t.side}</small></span>
+                    <span>{t.line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+
+      <SiteFooter data={footer} />
+      <nav className="actionbar" aria-label="Quick actions">
+        <a className="btn btn--primary" href={EMAIL}>Email me about a role</a>
+      </nav>
+    </>
   );
 }

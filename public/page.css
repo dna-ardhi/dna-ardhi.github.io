@@ -1,0 +1,145 @@
+/* after the kit's stylesheets: layout.css resets --ly-scale. The :root block exactly as start.mjs printed it. */
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+
+/* page CSS, only inside visuals */
+
+/* hero: the GitHub, LinkedIn and CV links under the lead */
+.hero__links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); margin: var(--s-5) 0 0; }
+.hero__links .link { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* the collage's pieces: sized in % of the collage, their text in container units */
+.ly-collage { container-type: inline-size; }
+.ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 22px 48px -22px rgb(0 0 0 / .35); }
+.ly-collage .pc-card { background: #fbfbfa; color: #1d1c17; padding: 3.2cqw 3.6cqw; display: grid; align-content: start; gap: 1.6cqw; font: 400 max(13px, 2cqw)/1.35 var(--font-text); }
+.pc-card b { font-weight: 500; font-size: max(13px, 2.3cqw); }
+.pc-card .ln { display: flex; justify-content: space-between; gap: 2cqw; padding-top: 1.4cqw; border-top: 1px solid #e6e5e1; }
+.pc-card .ln em { font-style: normal; font-family: var(--font-mono); color: var(--p-accent); }
+.pc-card .lbl { color: #66645c; font-size: max(13px, 1.8cqw); }
+.pc-card .field { border: 1px solid #dcdbd6; border-radius: 1.2cqw; padding: 1.4cqw 2cqw; font-weight: 500; }
+.pc-card .field--empty { height: 6.2cqw; border-color: var(--p-accent); box-shadow: 0 0 0 .5cqw color-mix(in oklab, var(--p-accent) 18%, transparent); }
+.ly-collage .pc-form { grid-template-columns: 1fr; padding-right: 10cqw; }   /* its right end kept clear: the pause disc sits on this corner */
+.pc-big { font: 500 7cqw/1 var(--font-display); letter-spacing: -0.03em; }
+.ly-collage .pc-code { background: #26251e; color: #dfdedb; border-radius: var(--r-md); overflow: hidden; }
+.pc-code .pc-tab { display: block; padding: 2cqw 3cqw; font: 400 max(13px, 1.8cqw)/1.2 var(--font-mono); color: #b3b1aa; border-bottom: 1px solid #3a3931; }
+.pc-code pre { margin: 0; padding: 2.4cqw 3cqw; font: 400 max(13px, 1.9cqw)/1.55 var(--font-mono); white-space: pre; }
+.ly-collage .pc-wrap { background: var(--p-accent); color: #fff; align-content: end; }
+.pc-wrap small { font-size: max(13px, 1.9cqw); opacity: .9; }
+.pc-wrap strong { font: 500 9cqw/0.95 var(--font-display); letter-spacing: -0.04em; }
+.pc-wrap span { font-size: max(13px, 2.2cqw); max-width: 40ch; }
+.pc-icons { grid-template-columns: 1fr 1fr; gap: 2.4cqw 2cqw; }
+.pc-icons span { display: flex; align-items: center; gap: 1.6cqw; font-weight: 500; }
+.pc-icons img { width: 6cqw; height: 6cqw; }
+@media (max-width: 639px) { .pc-code pre { font-size: 13px; } .pc-form .lbl:nth-of-type(n+2), .pc-form .field--empty { display: none; } }
+
+/* the app frame: the list of institutions beside the open record (sections-library.md, app-frame) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+
+/* work: one panel height for the card pair */
+#work .panel { --p-h: 336px; }
+@media (min-width: 640px) and (max-width: 1023px) { #work .panel { --p-h: 440px; } }
+/* a phone: two screens, one card each; the gap between the cards is the screen's padding, so card two starts on screen two as a section would */
+@media (max-width: 639px) { #work .panel { --p-h: 372px; } #work .card:nth-child(2) .panel { --p-h: 505px; } #work .grid { row-gap: calc(var(--padt) + var(--padb) + var(--bar)); } }
+
+/* stack: the four tools on the one effect frame, each with what it does in the work */
+.st-frame { position: relative; margin-top: var(--s-7); border-radius: var(--r-lg); overflow: hidden; flex-direction: column; align-items: stretch; justify-content: center; }
+.st-list { position: relative; z-index: 1; flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: var(--s-3) var(--s-6); list-style: none; background: #fbfbfa; border-radius: var(--r-md); color: #1d1c17; }
+.st-item { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-1); align-content: start; padding: var(--s-5) var(--s-4); font: 400 16px/1.5 var(--font-text); border-bottom: 1px solid #e6e5e1; }
+.st-item:nth-last-child(-n+2) { border-bottom: 0; }
+.st-item img { grid-row: 1 / span 2; width: 40px; height: 40px; }
+.st-item .st-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); }
+.st-item b { font: 500 var(--t-lead)/1.3 var(--font-text); }
+.st-item small { font: 500 13px/1.2 var(--font-text); color: #55534b; }
+@media (max-width: 639px) { #stack .st-frame { margin-top: var(--s-6); } .st-list { grid-template-columns: 1fr; padding: 0 var(--s-4); } .st-item { padding: var(--s-3) 0; } .st-item:nth-last-child(2) { border-bottom: 1px solid #e6e5e1; } }
+
+/* build: the drawn window in each step (moments pinned-chapters, mo-pc__visual--lit) */
+.kb-panel { width: min(100%, 420px); padding: var(--s-5); display: grid; gap: var(--s-3); font: 400 15px/1.35 var(--font-text); }
+.kb-panel b { font-weight: 500; font-family: var(--font-mono); font-size: 14px; }
+.kb-panel .ln { display: flex; justify-content: space-between; gap: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--u-line); font-family: var(--font-mono); font-size: 14px; }
+.kb-panel .ln em { font-style: normal; color: var(--u-ink); }
+.kb-panel pre { margin: 0; font: 400 13px/1.7 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* the close: the address as text beside its copy button */
+.copy-email { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin: var(--s-4) 0 0; }
+.copy-email__address { font: 400 var(--t-lead)/1.3 var(--font-text); user-select: all; overflow-wrap: anywhere; }
+.copy-email__status { font-size: var(--t-small); color: var(--ink); }
+@media (max-width: 639px) { .copy-email .btn { width: 100%; } }
+
+/* the close's name, hand-set for its 14 letters so it stays on the lines at every width */
+/* the footer's one grid column never sizes to its content: a long name, address or heading stays inside the lines */
+#contact > .wrap { grid-template-columns: minmax(0, 1fr); }
+/* the close's name sized from its own length (--chars, set by site-footer.tsx) to fill the line: 14 letters at 1440 is 193px */
+#contact .close--word { container-type: inline-size; }
+#contact .close__word { font-size: min(216px, calc(100cqi / (var(--chars, 14) * 0.474))); line-height: 0.9; overflow: visible; }
+/* the footer grows past its screen when its content does (a translated page, a fifth link group); the demo keeps its one screen */
+@media (min-width: 640px) { footer.closing#contact { height: auto; min-height: calc(var(--h, 1) * 100svh); } }
+/* the link groups on the page grid itself (the wrapper steps aside), span-2 from column 5 on a desktop;
+   a fifth group starts a new row at column 5, under the first, never under the logo */
+#contact .footer__cols { display: contents; }
+#contact .footer__col { min-width: 0; }
+#contact .footer__col a { overflow-wrap: anywhere; }
+@media (min-width: 1024px) {
+  #contact .footer__cols > .footer__col { grid-column: auto / span 2; }
+  #contact .footer__cols > .footer__col:nth-child(4n + 1) { grid-column: 5 / span 2; }
+}
+@media (max-width: 639px) {
+  /* a long translated label wraps inside its button rather than run past the edge */
+  #contact .btn { white-space: normal; height: auto; min-height: var(--btn-h); padding-block: var(--s-2); line-height: 1.25; text-align: center; }
+}
+
+/* the hero's one action sits under the lead, with the three profile links under it */
+.hero--triptych .hero__actions { margin-top: var(--s-6); }
+@media (min-width: 1024px) { .hero--triptych .hero__grid > :first-child { align-self: start; } }
+@media (max-width: 359px) { #experience { --hm: 2; } }
+@media (max-width: 639px) {
+  .ly-collage .pc-code { display: none; }   /* the phone shows the full record one screen below, in #dataset */
+  .app .ui-code__tab:nth-of-type(2), .app .ui-code__chip { display: none; }
+}
+
+/* the diagrams hold still at rest: no colour fade when a card scrolls into view */
+#work .dg-node, #work .dg-node *, #work .dg-node::before, #work .dg-node::after { transition: none; animation: none; }
+@media (max-width: 639px) { .app .ui-code__pre { white-space: pre-wrap; } .app .ui-code__ln { white-space: pre-wrap; overflow-wrap: anywhere; } }
+
+/* the footer's links in the ink: the lit ground under them drops the muted grey to 3.1:1 on a phone */
+#contact .footer__col a { color: var(--ink); }
+
+/* build at rest on a phone: the steps stand as two whole screens, so the next section starts on the screen grid */
+@media (min-width: 640px) and (max-width: 1023px) { main > #build[data-moment]:not(.is-live) { height: calc(2 * 100svh); min-height: 0; } }
+@media (max-width: 639px) { main > #build[data-moment]:not(.is-live) { height: auto; min-height: calc(2 * 100lvh); } }
+/* build at rest on a tablet: each step's window under its words, full width, so the steps fill their two screens */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #build[data-moment]:not(.is-live) .mo-pc__step { grid-template-columns: minmax(0, 1fr); }
+  #build[data-moment]:not(.is-live) .mo-pc__step .mo-pc__visual { grid-column: 1; grid-row: auto; margin-top: var(--s-4); aspect-ratio: 16 / 9; }
+}
+
+/* stack on a phone: the frame grows with the list rather than clip it */
+@media (max-width: 639px) { #stack .st-frame { flex: none; height: auto; } }
+@media (max-width: 639px) { #build[data-moment]:not(.is-live) .mo-pc__visual--lit { aspect-ratio: 1 / 1; } #build[data-moment]:not(.is-live) .mo-pc__steps { gap: var(--s-4); } }
