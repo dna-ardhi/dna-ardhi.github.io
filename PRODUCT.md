@@ -33,7 +33,7 @@ He combines product work on a shipping consumer app (the Ayo Toko app, since 202
 
 ## Brand Commitments
 
-- Name: Dadi Nur Ardhi. Voice: first person, plain and factual, specific numbers over adjectives.
+- Name: Dadi Nur Ardhi. Voice: first person and warm, still plain and factual; specific numbers over adjectives.
 - Primary call to action: "Email me about a role".
 
 ## Evidence on Hand
