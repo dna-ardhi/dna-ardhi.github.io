@@ -1,4 +1,5 @@
-import { CV, EMAIL, GITHUB, GLADCREW, LINKEDIN } from "./shared";
+import { projects } from "./projects";
+import { CV, EMAIL, GITHUB, LINKEDIN } from "./shared";
 
 // The build year: a static export stamps the year of its last deploy.
 const YEAR = new Date().getFullYear();
@@ -29,7 +30,7 @@ export const footer: FooterData = {
   lede: "Frontend work on the Ayo Toko app and Kode Bank Indonesia.",
   columns: [
     { title: "Open source", links: [{ label: "Kode Bank Indonesia", href: "#dataset" }, { label: "How it is built", href: "#build" }, { label: "Source on GitHub", href: "https://github.com/dna-ardhi/kode-bank-indonesia" }] },
-    { title: "Product work", links: [{ label: "Ayo Wrap", href: "#work" }, { label: "Gladcrew", href: GLADCREW }] },
+    { title: "Product work", links: projects.map((p) => ({ label: p.short, href: p.link ?? "#work" })) },
     { title: "Profiles", links: [{ label: "GitHub", href: GITHUB }, { label: "LinkedIn", href: LINKEDIN }, { label: "CV", href: CV }] },
     { title: "Page", links: [{ label: "Experience", href: "#experience" }, { label: "Stack", href: "#stack" }] },
   ],

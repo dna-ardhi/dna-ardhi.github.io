@@ -27,6 +27,7 @@ A single-page portfolio (Next.js 16, React 19), exported as static HTML. The pag
   - `data-icon`, `data-ui-loop`, `data-enter`, `data-mark`
   The comment at the top of `page.tsx` records which kit options were chosen (hero, nav, footer, palette, effect, moments) and why some were dropped; keep it current when changing them.
 - `app/fragments.ts` holds kit UI fragments (window, code panel) as raw HTML strings, injected with `dangerouslySetInnerHTML` so the kit script receives its own markup unchanged. Edit them as HTML, not JSX.
+- Product work cards come from `content/projects/*.md` (format in its README), parsed at build time by `app/projects.ts`; the footer's Product work column reads the same list. Add a project by adding a file, not code. `yarn check:projects` runs the parser self-check.
 - `app/shared.tsx` holds contact/project URLs and the `Arrow` glyph; `app/footer-data.ts` + `site-footer.tsx` build the footer.
 - `public/page.css` is page-level CSS loaded last; its `:root` palette and font tokens override the kit's.
 - Asset paths are relative (`assets/...`, `page.css`, `share.jpg`) so the export works from any base path. Keep them relative.

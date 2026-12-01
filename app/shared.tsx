@@ -5,7 +5,6 @@ export const GITHUB = "https://github.com/dna-ardhi";
 export const LINKEDIN = "https://www.linkedin.com/in/dadinurardhi/";
 export const CV = "https://drive.google.com/file/d/1aM3d-xxOIBiAO0fos0Nffk12jlz-cyal/view?usp=drive_link";
 export const KBI = "https://dna-ardhi.github.io/kode-bank-indonesia/";
-export const GLADCREW = "https://gladcrew.com";
 
 export function Arrow() {
   return (

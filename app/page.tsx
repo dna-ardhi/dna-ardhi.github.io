@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import { footer } from "./footer-data";
 import SiteFooter from "./site-footer";
-import { Arrow, CV, EMAIL, GITHUB, GLADCREW, KBI, LINKEDIN } from "./shared";
+import { Arrow, CV, EMAIL, GITHUB, KBI, LINKEDIN } from "./shared";
+import { projects } from "./projects";
 import { CODE, WINDOW } from "./fragments";
 
 /* type: software (a developer's portfolio; the work shown is software)
@@ -13,35 +14,6 @@ import { CODE, WINDOW } from "./fragments";
    word-highlight's statement screen was cut as dead space in the critique round) */
 
 const css = (o: Record<string, string | number>) => o as CSSProperties;
-
-
-const ayoWrap = {
-  layout: "tree",
-  pulse: "none",
-  alt: "Ayo Wrap branches into the principal configuration, the player configuration and the in-app microsite.",
-  root: {
-    label: "Ayo Wrap",
-    icon: "ui:gift",
-    children: [
-      { label: "Principal config", icon: "ui:sliders-horizontal" },
-      { label: "Player config", icon: "ui:user-cog" },
-      { label: "In-app microsite", icon: "ui:smartphone" },
-    ],
-  },
-};
-
-const gladcrew = {
-  layout: "hub",
-  pulse: "none",
-  alt: "Gladcrew connects KOL management, campaigns, sample shipments and rewards.",
-  center: { label: "Gladcrew", icon: "ui:megaphone" },
-  spokes: [
-    { label: "KOLs", icon: "ui:users" },
-    { label: "Campaigns", icon: "ui:calendar-range" },
-    { label: "Shipments", icon: "ui:package" },
-    { label: "Rewards", icon: "ui:gift" },
-  ],
-};
 
 const stack = [
   { id: "react", name: "React", side: "Frontend", line: "Next.js and React projects on my GitHub." },
@@ -214,16 +186,15 @@ export default function Home() {
               <h2 id="work-h">Product work. <span className="muted">Ayo Toko&rsquo;s code is the company&rsquo;s, so it is described, not shown.</span></h2>
             </div>
             <div className="grid">
-              <article className="card card--row card--open span-6">
-                <h3>Frontend for Ayo Wrap, a year in review</h3>
-                <p>A Spotify Wrapped-style year in review inside the Ayo Toko app. I built the principal and player configuration and the in-app microsite.</p>
-                <div className="panel"><div className="dg" data-diagram={JSON.stringify(ayoWrap)}></div></div>
-              </article>
-              <article className="card card--row card--open span-6">
-                <h3>Gladcrew keeps 4 jobs in one platform</h3>
-                <p>A web platform for influencer marketing: KOL management, campaigns, sample shipments and rewards, live at gladcrew.com.</p>
-                <div className="panel"><div className="dg" data-diagram={JSON.stringify(gladcrew)}></div></div>
-              </article>
+              {/* one card per content/projects/*.md */}
+              {projects.map((p) => (
+                <article className="card card--row card--open span-6" key={p.slug}>
+                  <h3>{p.title}</h3>
+                  <p>{p.blurb}</p>
+                  {p.link && <a className="link" href={p.link}>Open the site</a>}
+                  <div className="panel"><div className="dg" data-diagram={JSON.stringify(p.diagram)}></div></div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
