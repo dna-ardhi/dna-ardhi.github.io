@@ -21,18 +21,18 @@ export type FooterData = {
 
 // The footer's words and links.
 export const footer: FooterData = {
-  title: "Email me about a full-time remote role",
+  title: "Hiring, or just want to say hi? Email me",
   address: "dadinurardhi@gmail.com",
   mailto: EMAIL,
   action: "Email me about a role",
   copy: { label: "Copy the address", copied: "Address copied.", failed: "Copy failed. Select the address instead." },
   name: "Dadi Nur Ardhi",
-  lede: "Frontend work on the Ayo Toko app and Kode Bank Indonesia.",
+  lede: "Thanks for stopping by. I build frontends for the Ayo Toko app and look after Kode Bank Indonesia.",
   columns: [
     { title: "Open source", links: [{ label: "Kode Bank Indonesia", href: "#dataset" }, { label: "How it is built", href: "#build" }, { label: "Source on GitHub", href: "https://github.com/dna-ardhi/kode-bank-indonesia" }] },
     { title: "Product work", links: projects.map((p) => ({ label: p.short, href: p.link ?? "#work" })) },
     { title: "Profiles", links: [{ label: "GitHub", href: GITHUB }, { label: "LinkedIn", href: LINKEDIN }, { label: "CV", href: CV }] },
-    { title: "Page", links: [{ label: "Experience", href: "#experience" }, { label: "Stack", href: "#stack" }] },
+    { title: "Page", links: [{ label: "About", href: "#about" }, { label: "Experience", href: "#experience" }, { label: "Stack", href: "#stack" }] },
   ],
   year: YEAR,
   legal: "Product names and logos are trademarks of their owners",

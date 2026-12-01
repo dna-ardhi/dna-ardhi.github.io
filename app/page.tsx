@@ -30,13 +30,14 @@ export default function Home() {
           <a className="skip-link" href="#top">Skip to content</a>
           <a className="nav__logo" href="#top"><span className="mark" data-mark="ring" aria-hidden="true"></span>Dadi Nur Ardhi</a>
           <nav className="nav__links" aria-label="Main">
+            <div className="nav__item"><a className="nav__link" href="#about">About</a></div>
             <div className="nav__item"><a className="nav__link" href="#dataset">Dataset</a></div>
             <div className="nav__item"><a className="nav__link" href="#work">Work</a></div>
             <div className="nav__item"><a className="nav__link" href="#experience">Experience</a></div>
             <div className="nav__item"><a className="nav__link" href="#stack">Stack</a></div>
           </nav>
           <div className="nav__actions">
-            <a className="btn btn--primary" href={EMAIL}>Email me about a role</a>
+            <a className="btn btn--primary" href={EMAIL}>Say hello</a>
           </div>
           <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
@@ -48,8 +49,8 @@ export default function Home() {
         <section className="hero hero--triptych" data-enter="" aria-labelledby="hero-h">
           <div className="wrap"><div className="hero-text grid hero__grid">
             <div className="span-5">
-              <h1 id="hero-h">Frontend developer in Jakarta</h1>
-              <p className="hero__lead">I&rsquo;m Dadi Nur Ardhi, on the Ayo Toko app since 2022, writing React, Angular and TypeScript. Working in GMT+7, open to full-time remote roles.</p>
+              <h1 id="hero-h">Hi, I&rsquo;m Ardhi. I build frontends in Jakarta.</h1>
+              <p className="hero__lead">I&rsquo;ve been building the Ayo Toko app since 2022, mostly in React, Angular and TypeScript. I work in GMT+7 and I&rsquo;m open to full-time remote roles.</p>
               <div className="btn-row hero__actions"><a className="btn btn--primary" href={EMAIL}>Email me about a role<Arrow /></a></div>
               <p className="hero__links"><a className="link" href={GITHUB}>GitHub</a><a className="link" href={LINKEDIN}>LinkedIn</a><a className="link" href={CV}>CV</a></p>
             </div>
@@ -121,6 +122,19 @@ export default function Home() {
           </div></div>
         </section>
 
+        <section className="section" id="about" aria-labelledby="about-h">
+          <div className="wrap">
+            <div className="grid">
+              <h2 className="span-5" id="about-h">A bit about me</h2>
+              <div className="span-6 start-7 stack-4">
+                <p>I started coding in 2021 as a frontend student at Glints Academy, run with Binar Academy. I led Team Sweethome in the Batch 16 Final Showcase, and we won Best Team. It taught me as much about working with people as about code.</p>
+                <p>These days I write React, Angular and TypeScript. I care about interfaces that are easy to use, and that stay fast, secure and reliable once real people depend on them. I also work with AI coding agents, Claude Code, OpenCode and Kilo Code, to build faster and automate the repetitive parts of the process.</p>
+                <p>Outside of work, you&rsquo;ll probably find me keeping up with motorsport, from Formula 1 and MotoGP to the World Endurance Championship, watching football, or enjoying some good music.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="section ground-surface" id="dataset" aria-labelledby="dataset-h">
           <div className="wrap">
             <div className="grid">
@@ -183,7 +197,7 @@ export default function Home() {
         <section className="section" id="work" style={css({ "--hm": 2 })} aria-labelledby="work-h">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="work-h">Product work. <span className="muted">Ayo Toko&rsquo;s code is the company&rsquo;s, so it is described, not shown.</span></h2>
+              <h2 id="work-h">Things I&rsquo;ve built at work. <span className="muted">Ayo Toko&rsquo;s code is the company&rsquo;s, so it is described, not shown.</span></h2>
             </div>
             <div className="grid">
               {/* one card per content/projects/*.md */}
@@ -203,7 +217,7 @@ export default function Home() {
           <div className="wrap">
             <div className="grid fill">
               <div className="span-5 stack-6">
-                <h2 id="experience-h">Experience. <span className="muted">First code in 2021.</span></h2>
+                <h2 id="experience-h">Where I&rsquo;ve worked. <span className="muted">First code in 2021.</span></h2>
                 <ul className="rows">
                   <li><span className="rows__name">Frontend Developer, Ayo Toko app</span><p>Product work on the app, Ayo Wrap among it.</p><span className="rows__value">2022 to now</span></li>
                   <li><span className="rows__name">Software Engineer, Batam Software Digital</span><p>The engineering role before Ayo Toko.</p></li>
@@ -221,7 +235,7 @@ export default function Home() {
         <section className="section" id="stack" aria-labelledby="stack-h">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="stack-h">React, Angular, TypeScript and Node.js</h2>
+              <h2 id="stack-h">What I work with: React, Angular, TypeScript and Node.js</h2>
             </div>
             <div className="frame st-frame fill" data-visual="" data-fx="grain-gradient" data-fx-seed="7" data-fx-params='{"grainMotion":0,"speed":0}' data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}'>
               <ul className="ui st-list">
