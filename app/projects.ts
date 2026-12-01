@@ -79,8 +79,8 @@ export function parseProject(text: string, file: string, iconExists = (name: str
   const alt = meta.alt ?? `${centre.label} ${meta.diagram === "hub" ? "connects" : "branches into"} ${list}.`;
   const diagram =
     meta.diagram === "hub"
-      ? { layout: "hub", pulse: "none", alt, center: centre, spokes: parts.map(ui) }
-      : { layout: "tree", pulse: "none", alt, root: { ...centre, children: parts.map(ui) } };
+      ? { layout: "hub", motion: { pulse: "none" }, alt, center: centre, spokes: parts.map(ui) }
+      : { layout: "tree", motion: { pulse: "none" }, alt, root: { ...centre, children: parts.map(ui) } };
 
   return { slug: file.replace(/\.md$/, ""), title: meta.title, short, link: meta.link, blurb, diagram };
 }
@@ -100,8 +100,8 @@ if (process.argv[1]?.endsWith("projects.ts")) {
   const md = (front: string, body = "Text.") => `---\n${front}\n---\n${body}\n`;
   const p = parseProject(md("title: T # c\nshort: S\nlink: https://x.dev/#a\ndiagram: hub\nicon: gift\nparts:\n  - A: users\n  - B"), "01-t.md", ok);
   eq(p.link, "https://x.dev/#a");
-  eq(p.diagram, { layout: "hub", pulse: "none", alt: "S connects A and B.", center: { label: "S", icon: "ui:gift" }, spokes: [{ label: "A", icon: "ui:users" }, { label: "B" }] });
-  eq(parseProject(md("title: T\ndiagram: tree\nparts:\n  - A"), "t.md", ok).diagram, { layout: "tree", pulse: "none", alt: "T branches into A.", root: { label: "T", children: [{ label: "A" }] } });
+  eq(p.diagram, { layout: "hub", motion: { pulse: "none" }, alt: "S connects A and B.", center: { label: "S", icon: "ui:gift" }, spokes: [{ label: "A", icon: "ui:users" }, { label: "B" }] });
+  eq(parseProject(md("title: T\ndiagram: tree\nparts:\n  - A"), "t.md", ok).diagram, { layout: "tree", motion: { pulse: "none" }, alt: "T branches into A.", root: { label: "T", children: [{ label: "A" }] } });
   throws(() => parseProject(md("title: T\ndiagram: hub\nparts:\n  - A: nope"), "t.md", () => false), /t\.md:5: icon "nope" is missing/);
   throws(() => parseProject(md("title: T\ndiagram: pie\nparts:\n  - A"), "t.md", ok), /must be hub or tree/);
   throws(() => parseProject(md("title: T\ncolour: red\ndiagram: hub\nparts:\n  - A"), "t.md", ok), /t\.md:3: unknown key "colour"/);
