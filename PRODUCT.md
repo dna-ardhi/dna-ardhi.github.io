@@ -28,7 +28,7 @@ He combines product work on a shipping consumer app (the Ayo Toko app, since 202
 
 - A single static page (Next.js static export), with contact by email (mailto plus copy-address) and links out. No forms, no backend.
 - English only; no Bahasa Indonesia version planned.
-- Ayo Toko / Ayo Wrap screens cannot be shown. That work is described in words and diagrams, never screenshots or recreated UI that passes as real.
+- Ayo Toko / Ayo Wrap screens cannot be shown. That work is described in words, diagrams or a drawing labelled as a drawing (shapes only, no real data); never screenshots or recreated UI that passes as real.
 - Naming Ayo Toko, Batam Software Digital and Gladcrew publicly is approved.
 
 ## Brand Commitments
