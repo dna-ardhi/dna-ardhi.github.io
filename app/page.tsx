@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { footer } from "./footer-data";
 import SiteFooter from "./site-footer";
-import { Arrow, CV, EMAIL, GITHUB, KBI, LINKEDIN } from "./shared";
+import { Arrow, CV, EMAIL, GITHUB, KBI, KBI_SOURCE, LINKEDIN } from "./shared";
 import { projects } from "./projects";
 import { CODE, WINDOW } from "./fragments";
 
@@ -140,8 +140,8 @@ export default function Home() {
             <div className="grid">
               <h2 className="span-5" id="dataset-h">Bank codes for 136 Indonesian banks and e-wallets</h2>
               <div className="span-6 start-7 stack-4">
-                <p>Kode Bank Indonesia gives each bank and e-wallet its 3-digit code and BIC, as static JSON on GitHub Pages, so a payout form needs no server and no API key. MIT licence.</p>
-                <a className="link" href={KBI}>Open the dataset</a>
+                <p>I built Kode Bank Indonesia to give each bank and e-wallet its 3-digit code and BIC, as static JSON on GitHub Pages, so a payout form needs no server and no API key. MIT licence.</p>
+                <p className="hero__links"><a className="link" href={KBI}>Open the dataset on GitHub Pages</a><a className="link" href={KBI_SOURCE}>Source on GitHub</a></p>
               </div>
             </div>
             <div className="ui app fill" role="group" aria-label="The all.json list of Indonesian banks and e-wallets beside the open by-id/bca.json record: bank code 014, BIC CENAIDJA, verified" data-ui-pause-host="">
