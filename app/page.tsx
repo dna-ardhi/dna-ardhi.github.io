@@ -144,7 +144,7 @@ export default function Home() {
                 <a className="link" href={KBI}>Open the dataset</a>
               </div>
             </div>
-            <div className="ui app fill" role="img" aria-label="The all.json list of Indonesian banks and e-wallets beside the open by-id/bca.json record: bank code 014, BIC CENAIDJA, verified" data-ui-pause-host="">
+            <div className="ui app fill" role="group" aria-label="The all.json list of Indonesian banks and e-wallets beside the open by-id/bca.json record: bank code 014, BIC CENAIDJA, verified" data-ui-pause-host="">
               <div className="app__pane app__pane--list" dangerouslySetInnerHTML={{ __html: WINDOW }} />
               <div className="app__pane app__pane--open" data-ui-loop="" dangerouslySetInnerHTML={{ __html: CODE }} />
             </div>
