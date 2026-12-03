@@ -5,7 +5,8 @@ import { useRef, useState } from "react";
 // The address as text with a copy button: a visitor without a mail app set up still has a way to write.
 const LABELS = { label: "Copy the address", copied: "Address copied.", failed: "Copy failed. Select the address instead." };
 
-export default function CopyEmail({ address, labels = LABELS }: { address: string; labels?: typeof LABELS }) {
+// quiet: the copy button as a text link, for places where the email button is already the one action
+export default function CopyEmail({ address, labels = LABELS, quiet = false }: { address: string; labels?: typeof LABELS; quiet?: boolean }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -21,9 +22,9 @@ export default function CopyEmail({ address, labels = LABELS }: { address: strin
   }
 
   return (
-    <p className="copy-email">
+    <p className={quiet ? "copy-email copy-email--quiet" : "copy-email"}>
       <span className="copy-email__address">{address}</span>
-      <button className="btn btn--secondary" type="button" onClick={copy}>
+      <button className={quiet ? "copy-email__copy" : "btn btn--secondary"} type="button" onClick={copy}>
         {labels.label}
       </button>
       <span className="copy-email__status" role="status">

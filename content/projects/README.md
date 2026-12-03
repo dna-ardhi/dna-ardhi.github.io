@@ -10,7 +10,7 @@ To add a project, copy a file, edit it, and rebuild. No code changes.
 ---
 title: Gladcrew keeps 4 jobs in one platform   # card heading (required)
 short: Gladcrew              # footer link label and diagram centre; defaults to title
-link: https://gladcrew.com   # optional; adds an "Open the site" link on the card, and the footer links here instead of #work
+link: https://gladcrew.com   # optional; adds an "Open the site" link on the card (the footer always links to #work)
 image: work/gladcrew.jpg     # optional picture instead of a diagram: a path under public/, 16:10 reads best; needs alt
 mock: ayo-wrap               # optional drawn mock-up instead of a diagram: a MOCKS key in app/fragments.ts
 caption: The sign-in screen.  # optional line under the image or mock-up

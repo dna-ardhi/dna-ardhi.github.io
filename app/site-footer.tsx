@@ -10,8 +10,8 @@ export default function SiteFooter({ data }: { data: FooterData }) {
       <div className="wrap">
         <div className="closing__cta close--word">
           <div className="section-head--split">
-            <div><h2 id="close-h">{data.title}</h2><CopyEmail address={data.address} labels={data.copy} /></div>
-            <a className="btn btn--primary" href={data.mailto}>{data.action}<Arrow /></a>
+            <div><h2 id="close-h">{data.title}</h2>{data.note && <p className="closing__note">{data.note}</p>}<CopyEmail address={data.address} labels={data.copy} /></div>
+            <div className="closing__actions"><a className="btn btn--primary" href={data.mailto}>{data.action}<Arrow /></a>{data.cv && <a className="link" href={data.cv.href}>{data.cv.label}</a>}</div>
           </div>
           <p className="close__word" aria-hidden="true" style={{ "--chars": data.name.length } as CSSProperties}>{data.name}</p>
         </div>

@@ -21,8 +21,8 @@ const css = (o: Record<string, string | number>) => o as CSSProperties;
 
 const stack = [
   { id: "react", name: "React", side: "Since 2021", line: "At Weekend Inc. now; before that at Batam Software Digital, and with Redux at Glints Academy." },
-  { id: "angular", name: "Angular", side: "Frontend", line: "At Weekend Inc., since 2023." },
-  { id: "typescript", name: "TypeScript", side: "Frontend and tooling", line: "At Weekend Inc., and in Kode Bank Indonesia's build, schema and tests." },
+  { id: "angular", name: "Angular", side: "Since 2023", line: "At Weekend Inc., on its React and Angular apps." },
+  { id: "typescript", name: "TypeScript", side: "Since 2023", line: "At Weekend Inc., and in Kode Bank Indonesia's build, schema and tests." },
   { id: "nodejs", name: "Node.js", side: "Since 2022", line: "Socket.io and an Electron desktop app at Batam Software Digital; Express and NestJS on servers." },
 ];
 
@@ -55,17 +55,17 @@ export default function Home() {
               <h1 id="hero-h">Frontend developer, React and Angular. Remote from Jakarta (UTC+7).</h1>
               <p className="hero__lead">I&rsquo;m Ardhi. I&rsquo;ve been a frontend developer at Weekend Inc. since 2023, building the Ayo Toko and Ayo Mitra SRC apps in React, Angular and TypeScript. I work in UTC+7 and I&rsquo;m open to full-time remote roles.</p>
               <div className="btn-row hero__actions"><a className="btn btn--primary" href={EMAIL}>Email me about a role<Arrow /></a></div>
-              <CopyEmail address={footer.address} labels={footer.copy} />
-              <p className="hero__links"><a className="link" href={GITHUB}>GitHub</a><a className="link" href={LINKEDIN}>LinkedIn</a><a className="link" href={CV}>CV</a></p>
+              <CopyEmail address={footer.address} labels={footer.copy} quiet />
+              <p className="hero__links hero__links--quiet"><a className="link" href={GITHUB}>GitHub</a><a className="link" href={LINKEDIN}>LinkedIn</a><a className="link" href={CV}>CV</a></p>
             </div>
-            <div className="ly-collage span-6 start-7" data-pause-label="the hero pieces" role="img" aria-label="Pieces of the work: Ayo Wrap in words, the Kode Bank Indonesia JSON and a payout form that reads it, then two awards from 2021 and the job at Weekend Inc.">
+            <div className="ly-collage span-6 start-7" data-pause-label="the hero pieces" role="img" aria-label="Pieces of the work: Ayo Wrap in words, the Kode Bank Indonesia JSON and a payout form that reads it, then two awards and the first code, both from 2021">
               <div className="ly-collage__set is-on">
-                <div className="ly-piece pc-card pc-wrap" style={css({ left: "4%", top: "0%", width: "48%", height: "50%" })}>
+                <div className="ly-piece pc-card pc-wrap" style={css({ left: "4%", top: "8%", width: "48%" })}>
                   <small>Ayo Toko app</small>
                   <strong>Ayo Wrap</strong>
                   <span>A year in review for the app&rsquo;s users, in the style of Spotify Wrapped.</span>
                 </div>
-                <div className="ly-piece pc-card" style={css({ left: "48%", top: "60%", width: "48%" })}>
+                <div className="ly-piece pc-card" style={css({ left: "40%", top: "46%", width: "48%" })}>
                   <b>My part</b>
                   <span className="ln"><span>Principal configuration</span></span>
                   <span className="ln"><span>Player configuration</span></span>
@@ -105,10 +105,10 @@ export default function Home() {
                   <span className="ln"><span>Best Product Showcase Team</span><em>Glints</em></span>
                   <span className="ln"><span>Best Project</span><em>Elective</em></span>
                 </div>
-                <div className="ly-piece pc-card pc-job" style={css({ left: "48%", top: "62%", width: "48%", height: "34%" })}>
-                  <b>Weekend Inc.</b>
-                  <strong className="pc-big">Since 2023</strong>
-                  <span className="lbl">Frontend developer on the Ayo Toko and Ayo Mitra SRC apps</span>
+                <div className="ly-piece pc-card" style={css({ left: "48%", top: "56%", width: "48%" })}>
+                  <b>Glints Academy</b>
+                  <strong className="pc-big">First code, 2021</strong>
+                  <span className="lbl">React with Redux and Axios</span>
                 </div>
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function Home() {
             <div className="grid">
               {/* one card per content/projects/*.md */}
               {projects.map((p) => (
-                <article className="card card--row card--open span-6" key={p.slug}>
+                <article className="card card--row card--open span-6" key={p.slug} id={`work-${p.slug.replace(/^\d+-/, "")}`}>
                   <h3>{p.title}</h3>
                   <p>{p.blurb}</p>
                   {p.link && <a className="link" href={p.link}>Open the site</a>}
@@ -137,7 +137,7 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <p className="muted work__note">Ayo Wrap was built at Weekend Inc., Gladcrew as a freelancer. Both codebases are private.</p>
+            <p className="work__more">Want something you can open? <a className="link" href="#dataset">Kode Bank Indonesia is live</a></p>
           </div>
         </section>
 
@@ -178,7 +178,7 @@ export default function Home() {
         <section className="section" id="stack" aria-labelledby="stack-h">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="stack-h">Where I&rsquo;ve used my stack. <span className="muted">Also HTML, CSS, Sass, Bootstrap, Git and Figma.</span></h2>
+              <h2 id="stack-h">Where I&rsquo;ve used my stack</h2>
             </div>
             <div className="frame st-frame fill" data-visual="" data-fx="grain-gradient" data-fx-seed="7" data-fx-params='{"grainMotion":0,"speed":0}' data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}'>
               <ul className="ui st-list">
@@ -192,6 +192,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
+            <p className="muted st-also">Also HTML, CSS, Sass, Bootstrap, Git and Figma.</p>
           </div>
         </section>
 
@@ -237,7 +238,7 @@ export default function Home() {
                   </div>
                 </li>
                 <li className="kb-step">
-                  <h3>Runs 3 checks before release</h3>
+                  <h3>Checks every release</h3>
                   <p>Ajv validates the output against the JSON schema, then Vitest runs the tests and tsc checks the types.</p>
                   <div className="ui ui-panel kb-panel kb-panel--code" role="img" aria-label="The scripts in package.json: validate, test, typecheck and build">
                     <b>package.json · scripts</b>

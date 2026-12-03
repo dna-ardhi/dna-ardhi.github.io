@@ -37,9 +37,6 @@
 .pc-wrap small { font-size: max(13px, 1.9cqw); opacity: .9; }
 .pc-wrap strong { font: 500 9cqw/0.95 var(--font-display); letter-spacing: -0.04em; }
 .pc-wrap span { font-size: max(13px, 2.2cqw); max-width: 40ch; }
-.pc-icons { grid-template-columns: 1fr 1fr; gap: 2.4cqw 2cqw; }
-.pc-icons span { display: flex; align-items: center; gap: 1.6cqw; font-weight: 500; }
-.pc-icons img { width: 6cqw; height: 6cqw; }
 @media (max-width: 639px) { .pc-code pre { font-size: 13px; } .pc-form .lbl:nth-of-type(n+2), .pc-form .field--empty { display: none; } }
 
 /* the app frame: the list of institutions beside the open record (sections-library.md, app-frame) */
@@ -156,11 +153,8 @@
 /* experience carries the about text and certifications: a screen or more, never clipped */
 @media (min-width: 1280px) { main > #experience { height: auto; min-height: 100vh; min-height: 100svh; } }
 /* work: the note on private code, under the cards */
-#work .work__note { margin: var(--s-5) 0 0; max-width: 72ch; }
 /* the footer lede wraps to 3+ lines on a phone: 1.25 is too tight there */
 #contact .footer__lede { line-height: 1.4; }
-/* the collage's four tools on a phone: one column, so "TypeScript" never runs into the Node.js mark */
-@media (max-width: 639px) { .pc-icons { grid-template-columns: minmax(0, 1fr); } }
 /* experience on a narrow phone: the dates sit under the role, so the line under them keeps the full width */
 @media (max-width: 479px) {
   #experience .rows > li { grid-template-columns: minmax(0, 1fr); }
@@ -171,8 +165,6 @@
   footer.closing#contact { --hm: 1; }
   footer.closing#contact > .wrap { grid-template-rows: auto auto; row-gap: var(--s-8); }
 }
-/* the job card on a phone: as tall as its words (its inline height clips the last line there) */
-@media (max-width: 639px) { .ly-collage .pc-job { height: auto !important; } }
 /* critique round 4 */
 /* build: three steps side by side on one screen, stacked on a phone */
 #build .kb-build { display: grid; gap: var(--s-7); align-content: center; height: 100%; }
@@ -225,3 +217,61 @@
 @media (max-width: 639px) { #contact .closing__links .nav__logo { display: none; } }
 /* work on a phone: the two cards follow each other with a normal gap, not a screen each */
 @media (max-width: 639px) { #work .grid { row-gap: var(--s-8); } main > #work { height: auto; } .wm__tap { display: none; } .wm { gap: 3%; } .wm__phone { flex-basis: 29%; } }
+/* critique round 6 */
+/* the hero on a phone: the headline and lead already carry what the collage shows, so it goes */
+@media (max-width: 639px) { .hero--triptych .ly-collage { display: none; } }
+/* the hero's second actions: the address with a quiet copy link, then the profiles as one muted line */
+.copy-email--quiet { gap: var(--s-2) var(--s-4); }
+.copy-email__copy { appearance: none; border: 0; background: none; padding: 0; min-height: 44px; font: 500 var(--t-body, 16px)/1.3 var(--font-text); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; cursor: pointer; }
+.copy-email__copy:hover { text-decoration-color: currentColor; }
+.copy-email__copy:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 3px; border-radius: 2px; }
+.hero__links--quiet { margin-top: var(--s-2); }
+.hero__links--quiet .link { color: var(--muted); }
+/* stack: the extra tools as a small note under the list, not a display-size runner */
+#stack .st-also { margin: var(--s-4) 0 0; font-size: var(--t-small, 14px); }
+#stack .st-frame { padding-block: var(--s-6); }
+/* the close: the CV as a quiet second way in, beside the one button */
+.closing__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+@media (max-width: 639px) { .closing__actions { flex-direction: column; align-items: stretch; text-align: center; } .closing__actions .link { align-self: center; } }
+/* the phone hero without its collage: as tall as its words, so Work follows straight on */
+@media (max-width: 639px) { main > section.hero--triptych { height: auto; min-height: 0; } }
+/* the close: button and CV link side by side, level with the address row */
+@media (min-width: 640px) { #contact .section-head--split > .closing__actions { flex-wrap: nowrap; align-self: end; } #contact .closing__actions .link { white-space: nowrap; } }
+/* the kit's split head makes every child div a grid: the actions stay a row, and on a phone fill the width like the kit's own button */
+#contact .section-head--split > div.closing__actions { display: flex; max-width: none; }
+@media (max-width: 639px) { #contact .section-head--split > div.closing__actions { width: 100%; } #contact .closing__actions .btn { width: 100%; } }
+/* critique round 7 */
+/* the hero's Ayo Wrap card: the light surface like its neighbours, blue only on the name, as tall as its words;
+   the email button stays the one saturated block on the first screen */
+.ly-collage .pc-wrap { background: #fbfbfa; color: var(--ink); align-content: start; }
+.ly-collage .pc-wrap strong { color: var(--p-accent); }
+.ly-collage .pc-wrap small { color: var(--muted); opacity: 1; }
+/* work: one line pointing to the proof a visitor can open */
+#work .work__more { margin: var(--s-6) 0 0; }
+/* stack: as tall as its four rows, not a whole screen of gradient */
+main > #stack { height: auto; min-height: 0; }
+#stack .st-frame { flex: none; padding-block: var(--s-5); }
+/* phones: the Gladcrew picture framed on its form so the words read; the full picture stays the file */
+@media (max-width: 639px) {
+  #work .work__visual > img[src$="gladcrew.jpg"] { aspect-ratio: 486 / 704; object-view-box: inset(5% 31% 7% 31%); object-position: 50% 40%; }
+  main > #work { padding-bottom: var(--s-6); }
+  #experience .stack-6 > .link, #experience .stack-6 > p:last-child { margin-bottom: var(--s-7); }
+}
+/* critique round 8 */
+/* one headline leads: section heads step down below the 52px hero line on desktop */
+@media (min-width: 1024px) { :root { --t-h2: clamp(32px, 1.2vw + 22px, 40px); } }
+/* the collage swaps sets in turn: the old set leaves before the new one arrives, never both at once */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ly-collage.is-cycling > .ly-collage__set { transition: opacity 200ms ease-out, filter 200ms ease-out; }
+  .ly-collage.is-cycling > .ly-collage__set.is-on { transition: opacity 360ms cubic-bezier(0.23, 1, 0.32, 1) 200ms, filter 360ms cubic-bezier(0.23, 1, 0.32, 1) 200ms; }
+}
+/* the closing screen: its own button is the only email button in view */
+.nav__actions { transition: opacity 200ms ease-out, visibility 0s; }
+:root.at-close .nav:not(.is-open) .nav__actions { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }
+:root.at-close body > nav.actionbar { transform: translateY(100%); visibility: hidden; }
+#contact .closing__note { margin: 0; max-width: 44ch; color: var(--muted); }
+/* the footer's line about me reads as body copy, below the closing headline */
+#contact .footer__lede { font-size: var(--t-body, 16px); font-weight: 400; }
+/* the giant name fills its line (Host Grotesk at -0.045em runs about 0.43em a letter) */
+#contact .close__word { font-size: min(216px, calc(100cqi / (var(--chars, 14) * 0.43))); }
+#work .work__visual figcaption { text-wrap: pretty; }

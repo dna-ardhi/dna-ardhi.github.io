@@ -16,7 +16,7 @@ The personal portfolio of Dadi Nur Ardhi, a frontend developer in Jakarta. It ex
 
 ## Positioning
 
-He combines product work on a shipping consumer app (the Ayo Toko app, since 2022) with an open dataset other developers use (Kode Bank Indonesia). Both are real and checkable, and lead the page ahead of the stack list.
+He combines product work on a shipping consumer app (the Ayo Toko app, since 2023) with an open dataset other developers use (Kode Bank Indonesia). Both are real and checkable, and lead the page ahead of the stack list.
 
 ## Operating Context
 
@@ -41,7 +41,7 @@ He combines product work on a shipping consumer app (the Ayo Toko app, since 202
 - Kode Bank Indonesia: https://dna-ardhi.github.io/kode-bank-indonesia/ (MIT; 136 entries: 127 banks, 9 e-wallets, 106 verified). Real rows are used in `app/fragments.ts`.
 - Ayo Wrap (Ayo Toko app): a Spotify Wrapped-style year in review; his part was the principal configuration, the player configuration and the in-app microsite.
 - Gladcrew: an influencer-marketing platform live at gladcrew.com (KOLs, campaigns, sample shipments, rewards).
-- Experience: Frontend Developer at Ayo Toko (2022 to now); before that, Software Engineer at Batam Software Digital; first code in 2021.
+- Experience: Frontend Developer at Weekend Inc. on the Ayo Toko and Ayo Mitra SRC apps (September 2023 to now); freelance on Gladcrew; before that, Software Engineer at Batam Software Digital; first code in 2021.
 - Profiles: GitHub `dna-ardhi`, LinkedIn, CV (links in `app/shared.tsx`).
 - Absent, and not to be invented: testimonials, references, metrics or impact figures for Ayo Toko or Gladcrew, client logos, screenshots of Ayo Toko. The Jakarta street photo is a stand-in (`data-source="stand-in"`), not a photo of him; there is no portrait.
 
