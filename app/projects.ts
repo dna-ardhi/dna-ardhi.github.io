@@ -1,4 +1,4 @@
-// Product work cards, read at build time from content/projects/*.md (see the README there).
+// Work cards, read at build time from content/projects/*.md (see the README there).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { deepStrictEqual as eq, throws } from "node:assert/strict";

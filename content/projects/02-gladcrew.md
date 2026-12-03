@@ -1,5 +1,5 @@
 ---
-title: Gladcrew keeps 4 jobs in one platform
+title: Gladcrew, a platform for influencer marketing
 short: Gladcrew
 link: https://gladcrew.com
 diagram: hub
@@ -11,4 +11,4 @@ parts:
   - Rewards: gift
 alt: Gladcrew connects KOL management, campaigns, sample shipments and rewards.
 ---
-A web platform for influencer marketing: KOL management, campaigns, sample shipments and rewards, live at gladcrew.com.
+Freelance work: a web platform for influencer marketing, with KOL management, campaigns, sample shipments and rewards, live at gladcrew.com.

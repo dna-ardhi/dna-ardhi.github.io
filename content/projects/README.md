@@ -1,6 +1,6 @@
 # Projects
 
-Each `.md` file here is one card in the "Product work" section and one link in the footer.
+Each `.md` file here is one card in the "Work" section and one link in the footer.
 To add a project, copy a file, edit it, and rebuild. No code changes.
 
 - Name it `<nn>-<slug>.md`. Cards appear in filename order (`03-my-app.md` comes after `02-gladcrew.md`).
