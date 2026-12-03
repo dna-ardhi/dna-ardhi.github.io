@@ -34,10 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <meta property="og:type" content="website" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content="React, Angular and TypeScript developer in Jakarta (GMT+7), looking for a full-time remote role." />
-        <meta property="og:image" content="share.jpg" />
+        <meta property="og:image" content="https://dna-ardhi.github.io/share.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-        {/* <link rel="canonical" href="https://[the client's domain]/"> once the domain is known */}
+        <link rel="canonical" href="https://dna-ardhi.github.io/" />
         <meta name="site-kind" content="software" />
         <meta name="page-type" content="software" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
