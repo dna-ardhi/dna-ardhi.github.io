@@ -10,7 +10,7 @@ export const viewport: Viewport = {
 
 const title = "Dadi Nur Ardhi: frontend developer in Jakarta, open to remote roles";
 const description =
-  "Portfolio of a React and Angular developer who has built the Ayo Toko app since 2022, with the open Kode Bank Indonesia dataset.";
+  "Portfolio of a React and Angular developer at Weekend Inc. since 2023, building the Ayo Toko and Ayo Mitra SRC apps, with the open Kode Bank Indonesia dataset.";
 
 // set before the first paint: the hero's words wait for motion.js, the moments for their loader
 const enter =
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <meta name="description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={title} />
-        <meta property="og:description" content="React, Angular and TypeScript developer in Jakarta (GMT+7), looking for a full-time remote role." />
+        <meta property="og:description" content="React, Angular and TypeScript developer in Jakarta (UTC+7), looking for a full-time remote role." />
         <meta property="og:image" content="https://dna-ardhi.github.io/share.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -58,9 +58,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: enter }} />
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="assets/backgrounds/backgrounds.js" />
-        <link rel="modulepreload" href="assets/moments/moments.js" />
-        <link rel="modulepreload" href="assets/moments/lib.js" />
-        <link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js" />
       </head>
       <body>
         {children}

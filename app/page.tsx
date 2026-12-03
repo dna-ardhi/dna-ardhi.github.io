@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { footer } from "./footer-data";
 import SiteFooter from "./site-footer";
+import CopyEmail from "./copy-email";
 import { Arrow, CV, EMAIL, GITHUB, KBI, KBI_SOURCE, LINKEDIN } from "./shared";
 import { projects } from "./projects";
 import { CODE, WINDOW } from "./fragments";
@@ -10,16 +11,18 @@ import { CODE, WINDOW } from "./fragments";
    footer footer-statement, rhythm surface-pairs, buttons solid, mark ring, lit ground sky,
    palette stone-blueprint, type host
    effect: grain-gradient, the one [data-visual] frame in #stack (held still), behind the four tools and their lines
-   moments: pinned-chapters in #build (re-dealt twice: marquee-row failed the checker at every width;
-   word-highlight's statement screen was cut as dead space in the critique round) */
+   moments: none. pinned-chapters in #build was cut in critique round 3: two pinned screens gave the side
+   project more room than the job, so the build is now one screen of three steps
+   order: the job first (Work, Experience) and the side project after it; About and the awards live in Experience,
+   so no screen sits half empty, and the stand-in Jakarta photograph went with them */
 
 const css = (o: Record<string, string | number>) => o as CSSProperties;
 
 const stack = [
-  { id: "react", name: "React", side: "Frontend", line: "Next.js and React projects on my GitHub." },
+  { id: "react", name: "React", side: "Frontend", line: "With Next.js and Redux, for web apps since 2021." },
   { id: "angular", name: "Angular", side: "Frontend", line: "The second framework in my stack, beside React." },
-  { id: "typescript", name: "TypeScript", side: "Frontend and backend", line: "Every Kode Bank Indonesia script, from the source sync to the checks." },
-  { id: "nodejs", name: "Node.js", side: "Backend", line: "Runs the Kode Bank Indonesia build that writes the JSON files." },
+  { id: "typescript", name: "TypeScript", side: "Frontend and backend", line: "Alongside JavaScript, on both sides of the stack." },
+  { id: "nodejs", name: "Node.js", side: "Backend and desktop", line: "With Express and NestJS on servers, and Electron.js on the desktop." },
 ];
 
 export default function Home() {
@@ -30,14 +33,13 @@ export default function Home() {
           <a className="skip-link" href="#top">Skip to content</a>
           <a className="nav__logo" href="#top"><span className="mark" data-mark="ring" aria-hidden="true"></span>Dadi Nur Ardhi</a>
           <nav className="nav__links" aria-label="Main">
-            <div className="nav__item"><a className="nav__link" href="#about">About</a></div>
-            <div className="nav__item"><a className="nav__link" href="#dataset">Dataset</a></div>
             <div className="nav__item"><a className="nav__link" href="#work">Work</a></div>
             <div className="nav__item"><a className="nav__link" href="#experience">Experience</a></div>
             <div className="nav__item"><a className="nav__link" href="#stack">Stack</a></div>
+            <div className="nav__item"><a className="nav__link" href="#dataset">Open source</a></div>
           </nav>
           <div className="nav__actions">
-            <a className="btn btn--primary" href={EMAIL}>Say hello</a>
+            <a className="btn btn--primary" href={EMAIL}>Email me about a role</a>
           </div>
           <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
@@ -50,12 +52,26 @@ export default function Home() {
           <div className="wrap"><div className="hero-text grid hero__grid">
             <div className="span-5">
               <h1 id="hero-h">Hi, I&rsquo;m Ardhi. I build frontends in Jakarta.</h1>
-              <p className="hero__lead">I&rsquo;ve been building the Ayo Toko app since 2022, mostly in React, Angular and TypeScript. I work in GMT+7 and I&rsquo;m open to full-time remote roles.</p>
+              <p className="hero__lead">I&rsquo;ve been a frontend developer at Weekend Inc. since 2023, building the Ayo Toko and Ayo Mitra SRC apps in React, Angular and TypeScript. I work in UTC+7 and I&rsquo;m open to full-time remote roles.</p>
               <div className="btn-row hero__actions"><a className="btn btn--primary" href={EMAIL}>Email me about a role<Arrow /></a></div>
+              <CopyEmail address={footer.address} labels={footer.copy} />
               <p className="hero__links"><a className="link" href={GITHUB}>GitHub</a><a className="link" href={LINKEDIN}>LinkedIn</a><a className="link" href={CV}>CV</a></p>
             </div>
-            <div className="ly-collage span-6 start-7" role="img" aria-label="Pieces of the work: the Kode Bank Indonesia JSON and a payout form that reads it, Ayo Wrap in words, the stack and the time zone">
+            <div className="ly-collage span-6 start-7" data-pause-label="the hero pieces" role="img" aria-label="Pieces of the work: Ayo Wrap in words, the Kode Bank Indonesia JSON and a payout form that reads it, then the stack, the time zone and the job at Weekend Inc.">
               <div className="ly-collage__set is-on">
+                <div className="ly-piece pc-card pc-wrap" style={css({ left: "4%", top: "0%", width: "48%", height: "50%" })}>
+                  <small>Ayo Toko app</small>
+                  <strong>Ayo Wrap</strong>
+                  <span>A year in review for the app&rsquo;s users, in the style of Spotify Wrapped.</span>
+                </div>
+                <div className="ly-piece pc-card" style={css({ left: "48%", top: "60%", width: "48%" })}>
+                  <b>My part</b>
+                  <span className="ln"><span>Principal configuration</span></span>
+                  <span className="ln"><span>Player configuration</span></span>
+                  <span className="ln"><span>In-app microsite</span></span>
+                </div>
+              </div>
+              <div className="ly-collage__set" aria-hidden="true">
                 <div className="ly-piece pc-code" style={css({ left: "4%", top: "0%", width: "48%" })}>
                   <span className="pc-tab">v1/by-id/bca.json</span>
                   <pre>{`{
@@ -83,23 +99,6 @@ export default function Home() {
                 </div>
               </div>
               <div className="ly-collage__set" aria-hidden="true">
-                <div className="ly-piece pc-card pc-wrap" style={css({ left: "4%", top: "0%", width: "48%", height: "50%" })}>
-                  <small>Ayo Toko app</small>
-                  <strong>Ayo Wrap</strong>
-                  <span>A year in review for the app&rsquo;s users, in the style of Spotify Wrapped.</span>
-                </div>
-                <div className="ly-piece pc-card" style={css({ left: "48%", top: "60%", width: "48%", height: "36%" })}>
-                  <b>My part</b>
-                  <span className="ln"><span>Principal configuration</span></span>
-                  <span className="ln"><span>Player configuration</span></span>
-                  <span className="ln"><span>In-app microsite</span></span>
-                </div>
-                <div className="ly-piece pc-card" style={css({ left: "60%", top: "14%", width: "32%" })}>
-                  <b>Since</b>
-                  <strong className="pc-big">2022</strong>
-                </div>
-              </div>
-              <div className="ly-collage__set" aria-hidden="true">
                 <div className="ly-piece pc-card pc-icons" style={css({ left: "4%", top: "0%", width: "48%" })}>
                   {/* eslint-disable @next/next/no-img-element */}
                   <span><img data-icon="react" src="assets/icons/react.svg" alt="" width={24} height={24} loading="lazy" />React</span>
@@ -113,91 +112,20 @@ export default function Home() {
                   <strong className="pc-big">UTC+7</strong>
                   <span className="lbl">WIB, no daylight saving</span>
                 </div>
-                <div className="ly-piece pc-card" style={css({ left: "48%", top: "62%", width: "48%", height: "34%" })}>
-                  <b>dna-ardhi / kode-bank-indonesia</b>
-                  <span className="lbl">Static JSON on GitHub Pages · MIT licence</span>
+                <div className="ly-piece pc-card pc-job" style={css({ left: "48%", top: "62%", width: "48%", height: "34%" })}>
+                  <b>Weekend Inc.</b>
+                  <strong className="pc-big">Since 2023</strong>
+                  <span className="lbl">Frontend developer on the Ayo Toko and Ayo Mitra SRC apps</span>
                 </div>
               </div>
             </div>
           </div></div>
         </section>
 
-        <section className="section" id="about" aria-labelledby="about-h">
-          <div className="wrap">
-            <div className="grid">
-              <h2 className="span-5" id="about-h">A bit about me</h2>
-              <div className="span-6 start-7 stack-4">
-                <p>I started coding in 2021 as a frontend student at Glints Academy, run with Binar Academy. I led Team Sweethome in the Batch 16 Final Showcase, and we won Best Team. It taught me as much about working with people as about code.</p>
-                <p>These days I write React, Angular and TypeScript. I care about interfaces that are easy to use, and that stay fast, secure and reliable once real people depend on them. I also work with AI coding agents, Claude Code, OpenCode and Kilo Code, to build faster and automate the repetitive parts of the process.</p>
-                <p>Outside of work, you&rsquo;ll probably find me keeping up with motorsport, from Formula 1 and MotoGP to the World Endurance Championship, watching football, or enjoying some good music.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section ground-surface" id="dataset" aria-labelledby="dataset-h">
-          <div className="wrap">
-            <div className="grid">
-              <h2 className="span-5" id="dataset-h">Bank codes for 136 Indonesian banks and e-wallets</h2>
-              <div className="span-6 start-7 stack-4">
-                <p>I built Kode Bank Indonesia to give each bank and e-wallet its 3-digit code and BIC, as static JSON on GitHub Pages, so a payout form needs no server and no API key. MIT licence.</p>
-                <p className="hero__links"><a className="link" href={KBI}>Open the dataset on GitHub Pages</a><a className="link" href={KBI_SOURCE}>Source on GitHub</a></p>
-              </div>
-            </div>
-            <div className="ui app fill" role="group" aria-label="The all.json list of Indonesian banks and e-wallets beside the open by-id/bca.json record: bank code 014, BIC CENAIDJA, verified" data-ui-pause-host="">
-              <div className="app__pane app__pane--list" dangerouslySetInnerHTML={{ __html: WINDOW }} />
-              <div className="app__pane app__pane--open" data-ui-loop="" dangerouslySetInnerHTML={{ __html: CODE }} />
-            </div>
-          </div>
-        </section>
-
-        {/* pinned-chapters (moments.md): two screens, three steps, one drawn window each; moment.js holds it */}
-        <section className="section" id="build" style={css({ "--h": 2 })} data-moment="pinned-chapters" aria-labelledby="build-h">
-          <div className="wrap mo-pc__grid">
-            <div className="mo-pc__text">
-              <h2 id="build-h">How Kode Bank Indonesia is built</h2>
-              <ol className="mo-pc__steps">
-                <li className="mo-pc__step">
-                  <h3>Fetches 6 public sources</h3>
-                  <p>The sync script reads the BI-FAST, SKNBI and QRIS lists and the OJK bank registers, and keeps each file&rsquo;s SHA-256.</p>
-                  <figure className="mo-pc__visual mo-pc__visual--lit"><div className="ui ui-panel kb-panel" role="img" aria-label="The six sources in meta.json, each updated on 20 November 2026">
-                    <b>meta.json · sources</b>
-                    {["bi-fast", "sknbi", "aspi-qris", "ojk-bank-umum", "ojk-bpr", "ojk-bprs"].map((n) => <span className="ln" key={n}><span>{n}</span><em>2026-11-20</em></span>)}
-                  </div></figure>
-                </li>
-                <li className="mo-pc__step">
-                  <h3>Builds all.json and 136 by-id files</h3>
-                  <p>scripts/build.ts writes all.json, banks.json, ewallets.json, meta.json and one by-id file for each institution.</p>
-                  <figure className="mo-pc__visual mo-pc__visual--lit"><div className="ui ui-panel kb-panel" role="img" aria-label="The files the build writes: all.json with 136 entries, banks.json with 127, ewallets.json with 9, 136 by-id files and meta.json">
-                    <b>v1/</b>
-                    <span className="ln"><span>all.json</span><em>136</em></span>
-                    <span className="ln"><span>banks.json</span><em>127</em></span>
-                    <span className="ln"><span>ewallets.json</span><em>9</em></span>
-                    <span className="ln"><span>by-id/</span><em>136 files</em></span>
-                    <span className="ln"><span>meta.json</span><em>counts</em></span>
-                  </div></figure>
-                </li>
-                <li className="mo-pc__step">
-                  <h3>Runs 3 checks before release</h3>
-                  <p>Ajv validates the output against the JSON schema, then Vitest runs the tests and tsc checks the types.</p>
-                  <figure className="mo-pc__visual mo-pc__visual--lit"><div className="ui ui-panel kb-panel kb-panel--code" role="img" aria-label="The scripts in package.json: validate, test, typecheck and build">
-                    <b>package.json · scripts</b>
-                    <pre>{`"validate": "node scripts/validate.ts",
-"test": "node scripts/build.ts && vitest run",
-"typecheck": "tsc --noEmit",
-"build": "node scripts/build.ts"`}</pre>
-                  </div></figure>
-                </li>
-              </ol>
-            </div>
-            <div className="mo-pc__visuals frame"></div>
-          </div>
-        </section>
-
         <section className="section" id="work" style={css({ "--hm": 2 })} aria-labelledby="work-h">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="work-h">Things I&rsquo;ve built at work. <span className="muted">Ayo Toko&rsquo;s code is the company&rsquo;s, so it is described, not shown.</span></h2>
+              <h2 id="work-h">What I&rsquo;ve built</h2>
             </div>
             <div className="grid">
               {/* one card per content/projects/*.md */}
@@ -210,32 +138,48 @@ export default function Home() {
                 </article>
               ))}
             </div>
+            <p className="muted work__note">Ayo Wrap was built at Weekend Inc., Gladcrew as a freelancer. Both codebases are private.</p>
           </div>
         </section>
 
         <section className="section" id="experience" aria-labelledby="experience-h">
           <div className="wrap">
-            <div className="grid fill">
-              <div className="span-5 stack-6">
+            <div className="grid">
+              <div className="span-6 stack-6">
                 <h2 id="experience-h">Where I&rsquo;ve worked. <span className="muted">First code in 2021.</span></h2>
                 <ul className="rows">
-                  <li><span className="rows__name">Frontend Developer, Ayo Toko app</span><p>Product work on the app, Ayo Wrap among it.</p><span className="rows__value">2022 to now</span></li>
-                  <li><span className="rows__name">Software Engineer, Batam Software Digital</span><p>The engineering role before Ayo Toko.</p></li>
+                  <li><span className="rows__name">Frontend Developer, Weekend Inc.</span><p>New features for the Ayo Toko and Ayo Mitra SRC apps, built with stakeholders and UI/UX designers. Jakarta.</p><span className="rows__value">Sep 2023 to now</span></li>
+                  <li><span className="rows__name">Freelance Frontend Developer, Gladcrew</span><p>A web platform for influencer marketing: KOLs, campaigns, sample shipments and rewards.</p></li>
+                  <li><span className="rows__name">Software Engineer, Batam Software Digital</span><p>A React and Node.js web app with real-time Socket.io, and an Electron desktop app that tracks bank account mutations. Batam.</p><span className="rows__value">Jan to Aug 2022</span></li>
+                  <li><span className="rows__name">Frontend Developer Trainee, Glints Academy</span><p>Sweethome, which won Best Product Showcase Team in Batch 16, and See Event, in React with Redux, Axios and Sass-customised Bootstrap.</p><span className="rows__value">Dec 2021 to Mar 2022</span></li>
+                  <li><span className="rows__name">UI/UX Designer Trainee, Elective x AmmanMineral</span><p>A WhatsApp redesign in Figma and FigJam, from user feedback. It won Best Project.</p><span className="rows__value">Sep to Oct 2021</span></li>
                 </ul>
                 <a className="link" href={CV}>Read my CV</a>
               </div>
-              <div className="frame frame--photo frame--fill span-6 start-7 xp-photo">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="frame__img" src="assets/img/photo-f97179264.webp" srcSet="assets/img/photo-f97179264-500.webp 500w, assets/img/photo-f97179264-960.webp 960w, assets/img/photo-f97179264.webp 1280w" sizes="(max-width: 1023px) 100vw, 70vw" width={1280} height={962} alt="A Jakarta street from a footbridge: traffic between rows of trees, office towers behind" loading="lazy" decoding="async" data-source="stand-in" data-subject="Jakarta" />
+              <div className="span-5 start-8 stack-6" id="about">
+                <div className="stack-4">
+                  <h3>A bit about me</h3>
+                  <p>I build responsive web and desktop apps in JavaScript, TypeScript, React, Angular and Electron. I turn UI/UX designs into clean, maintainable code, and I like debugging the parts that break, whether I&rsquo;m working alone or with stakeholders and designers.</p>
+                  <p>I started coding in 2021 at Glints Academy, run with Binar Academy. I also work with AI coding agents, Claude Code, OpenCode and Kilo Code, to automate the repetitive parts of the job.</p>
+                </div>
+                <div className="stack-4">
+                  <h3 id="certs-h">Certifications</h3>
+                  <ul className="rows" aria-labelledby="certs-h">
+                    <li><span className="rows__name">Frontend Engineer Certification</span></li>
+                    <li><span className="rows__name">UI/UX Design Certification</span></li>
+                    <li><span className="rows__name">Courses</span><p>React.js, Node.js, JavaScript, Sass and Git.</p></li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
+
         <section className="section" id="stack" aria-labelledby="stack-h">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="stack-h">What I work with: React, Angular, TypeScript and Node.js</h2>
+              <h2 id="stack-h">What I work with: React, Angular, TypeScript and Node.js. <span className="muted">Also HTML, CSS, Sass, Bootstrap, Git and Figma.</span></h2>
             </div>
             <div className="frame st-frame fill" data-visual="" data-fx="grain-gradient" data-fx-seed="7" data-fx-params='{"grainMotion":0,"speed":0}' data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}'>
               <ul className="ui st-list">
@@ -249,6 +193,62 @@ export default function Home() {
                 ))}
               </ul>
             </div>
+          </div>
+        </section>
+
+        <section className="section ground-surface" id="dataset" aria-labelledby="dataset-h">
+          <div className="wrap">
+            <div className="grid">
+              <h2 className="span-5" id="dataset-h">Bank codes for 136 Indonesian banks and <span className="nowrap">e-wallets</span>. <span className="muted">A side project.</span></h2>
+              <div className="span-6 start-7 stack-4">
+                <p>I built Kode Bank Indonesia to give each bank and e-wallet its 3-digit code and BIC, as static JSON on GitHub Pages, so a payout form needs no server and no API key. MIT licence.</p>
+                <p className="hero__links"><a className="link" href={KBI}>Open the dataset on GitHub Pages</a><a className="link" href={KBI_SOURCE}>Source on GitHub</a></p>
+              </div>
+            </div>
+            <div className="ui app fill" role="group" aria-label="The all.json list of Indonesian banks and e-wallets beside the open by-id/bca.json record: bank code 014, BIC CENAIDJA, verified" data-ui-pause-host="" data-pause-label="the dataset demo">
+              <div className="app__pane app__pane--list" dangerouslySetInnerHTML={{ __html: WINDOW }} />
+              <div className="app__pane app__pane--open" data-ui-loop="" dangerouslySetInnerHTML={{ __html: CODE }} />
+            </div>
+          </div>
+        </section>
+
+        {/* one screen, three steps side by side, each with its file; the side project stays in support of the job */}
+        <section className="section" id="build" aria-labelledby="build-h">
+          <div className="wrap kb-build">
+            <h2 id="build-h">How Kode Bank Indonesia is built</h2>
+            <ol className="kb-steps">
+                <li className="kb-step">
+                  <h3>Fetches 6 public sources</h3>
+                  <p>The sync script reads the BI-FAST, SKNBI and QRIS lists and the OJK bank registers, and keeps each file&rsquo;s SHA-256.</p>
+                  <div className="ui ui-panel kb-panel" role="img" aria-label="The six sources in meta.json, each updated on 20 November 2026">
+                    <b>meta.json · sources</b>
+                    {["bi-fast", "sknbi", "aspi-qris", "ojk-bank-umum", "ojk-bpr", "ojk-bprs"].map((n) => <span className="ln" key={n}><span>{n}</span><em>2026-11-20</em></span>)}
+                  </div>
+                </li>
+                <li className="kb-step">
+                  <h3>Builds all.json and 136 by-id files</h3>
+                  <p>scripts/build.ts writes all.json, banks.json, ewallets.json, meta.json and one by-id file for each institution.</p>
+                  <div className="ui ui-panel kb-panel" role="img" aria-label="The files the build writes: all.json with 136 entries, banks.json with 127, ewallets.json with 9, 136 by-id files and meta.json">
+                    <b>v1/</b>
+                    <span className="ln"><span>all.json</span><em>136</em></span>
+                    <span className="ln"><span>banks.json</span><em>127</em></span>
+                    <span className="ln"><span>ewallets.json</span><em>9</em></span>
+                    <span className="ln"><span>by-id/</span><em>136 files</em></span>
+                    <span className="ln"><span>meta.json</span><em>counts</em></span>
+                  </div>
+                </li>
+                <li className="kb-step">
+                  <h3>Runs 3 checks before release</h3>
+                  <p>Ajv validates the output against the JSON schema, then Vitest runs the tests and tsc checks the types.</p>
+                  <div className="ui ui-panel kb-panel kb-panel--code" role="img" aria-label="The scripts in package.json: validate, test, typecheck and build">
+                    <b>package.json · scripts</b>
+                    <pre>{`"validate": "node scripts/validate.ts",
+"test": "node scripts/build.ts && vitest run",
+"typecheck": "tsc --noEmit",
+"build": "node scripts/build.ts"`}</pre>
+                  </div>
+                </li>
+            </ol>
           </div>
         </section>
       </main>
