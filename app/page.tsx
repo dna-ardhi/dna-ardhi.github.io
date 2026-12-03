@@ -55,7 +55,7 @@ export default function Home() {
               <h1 id="hero-h">Frontend developer, React and Angular. Remote from Jakarta (UTC+7).</h1>
               <p className="hero__lead">I&rsquo;m Ardhi. I&rsquo;ve been a frontend developer at Weekend Inc. since 2023, building the Ayo Toko and Ayo Mitra SRC apps in React, Angular and TypeScript. I work in UTC+7 and I&rsquo;m open to full-time remote roles.</p>
               <div className="btn-row hero__actions"><a className="btn btn--primary" href={EMAIL}>Email me about a role<Arrow /></a></div>
-              <CopyEmail address={footer.address} labels={footer.copy} quiet />
+              <CopyEmail address={footer.address} labels={footer.copy} />
               <p className="hero__links hero__links--quiet"><a className="link" href={GITHUB}>GitHub</a><a className="link" href={LINKEDIN}>LinkedIn</a><a className="link" href={CV}>CV</a></p>
             </div>
             <div className="ly-collage span-6 start-7" data-pause-label="the hero pieces" role="img" aria-label="Pieces of the work: Ayo Wrap in words, the Kode Bank Indonesia JSON and a payout form that reads it, then two awards and the first code, both from 2021">
