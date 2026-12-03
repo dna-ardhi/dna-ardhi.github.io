@@ -67,8 +67,8 @@ export default function Home() {
                 </div>
                 <div className="ly-piece pc-card" style={css({ left: "40%", top: "46%", width: "48%" })}>
                   <b>My part</b>
-                  <span className="ln"><span>Principal configuration</span></span>
-                  <span className="ln"><span>Player configuration</span></span>
+                  <span className="ln"><span>Its settings in the admin app</span></span>
+                  <span className="ln"><span>The Lottie animation player</span></span>
                   <span className="ln"><span>In-app microsite</span></span>
                 </div>
               </div>

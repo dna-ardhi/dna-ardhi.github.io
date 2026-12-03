@@ -39,7 +39,7 @@ He combines product work on a shipping consumer app (the Ayo Toko app, since 202
 ## Evidence on Hand
 
 - Kode Bank Indonesia: https://dna-ardhi.github.io/kode-bank-indonesia/ (MIT; 136 entries: 127 banks, 9 e-wallets, 106 verified). Real rows are used in `app/fragments.ts`.
-- Ayo Wrap (Ayo Toko app): a Spotify Wrapped-style year in review; his part was the principal configuration, the player configuration and the in-app microsite.
+- Ayo Wrap (Ayo Toko app): a Spotify Wrapped-style year in review; his part was its settings in Principal (the internal app that controls the SRC environment), the configuration of the Lottie player that renders its animations, and the in-app microsite.
 - Gladcrew: an influencer-marketing platform live at gladcrew.com (KOLs, campaigns, sample shipments, rewards).
 - Experience: Frontend Developer at Weekend Inc. on the Ayo Toko and Ayo Mitra SRC apps (September 2023 to now); freelance on Gladcrew; before that, Software Engineer at Batam Software Digital; first code in 2021.
 - Profiles: GitHub `dna-ardhi`, LinkedIn, CV (links in `app/shared.tsx`).
