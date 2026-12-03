@@ -49,6 +49,8 @@
 .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
 .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
 @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+/* the sidebar shows only from 1280; the kit's 128px column clips "ewallets.json 9" */
+@media (min-width: 1280px) { .app .ui-win .ui-win__body { grid-template-columns: 148px minmax(0, 1fr); } }
 @media (max-width: 1023px) {
   .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .app > .app__pane--list { max-height: 252px; }
@@ -61,6 +63,8 @@
   .app.ui { grid-template-rows: minmax(0, 1fr); }
   .app > .app__pane--list { display: none; }
   .app > .app__pane + .app__pane { border-top: 0; }
+  /* skip id/type/category (2-4) and the aliases (7-12) so bank_code and bic sit above the sticky CTA; the line numbers show the gaps */
+  .app .ui-code__ln:is(:nth-child(n+2):nth-child(-n+4), :nth-child(n+7):nth-child(-n+12)) { display: none; }
 }
 
 /* work: one panel height for the card pair */
