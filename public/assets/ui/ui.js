@@ -200,7 +200,7 @@ export function pausable(box, ctl) {
     btn.className = 'ui-pause loop-pause';
     p = { btn, ctls: new Set(), paused: false, off: () => {} };
     const show = () => {
-      const label = `${p.paused ? 'Play' : 'Pause'} animation`;
+      const label = `${p.paused ? 'Play' : 'Pause'} ${key.dataset.pauseLabel || 'animation'}`;   // data-pause-label: tells two pause buttons on one page apart
       btn.innerHTML = p.paused ? ICON_PLAY : ICON_PAUSE;
       btn.setAttribute('aria-label', label);
       btn.title = label;
