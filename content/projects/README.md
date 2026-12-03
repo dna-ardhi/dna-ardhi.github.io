@@ -11,10 +11,13 @@ To add a project, copy a file, edit it, and rebuild. No code changes.
 title: Gladcrew keeps 4 jobs in one platform   # card heading (required)
 short: Gladcrew              # footer link label and diagram centre; defaults to title
 link: https://gladcrew.com   # optional; adds an "Open the site" link on the card, and the footer links here instead of #work
-diagram: hub                 # hub (centre + spokes) or tree (root + branches) (required)
+image: work/gladcrew.jpg     # optional picture instead of a diagram: a path under public/, 16:10 reads best; needs alt
+mock: ayo-wrap               # optional drawn mock-up instead of a diagram: a MOCKS key in app/fragments.ts
+caption: The sign-in screen.  # optional line under the image or mock-up
+diagram: hub                 # hub (centre + spokes) or tree (root + branches); required unless image or mock is given
 label: Gladcrew              # optional centre/root node text; defaults to short
 icon: megaphone              # optional icon for the centre/root node
-parts:                       # the spokes or branches, at least one (required)
+parts:                       # the spokes or branches, at least one (required with diagram)
   - KOLs: users              # "Label: icon", or just "Label" for no icon
   - Campaigns: calendar-range
 alt: Gladcrew connects KOL management and campaigns.   # optional screen-reader text; generated if missing

@@ -4,7 +4,7 @@ import SiteFooter from "./site-footer";
 import CopyEmail from "./copy-email";
 import { Arrow, CV, EMAIL, GITHUB, KBI, KBI_SOURCE, LINKEDIN } from "./shared";
 import { projects } from "./projects";
-import { CODE, WINDOW } from "./fragments";
+import { CODE, MOCKS, WINDOW } from "./fragments";
 
 /* type: software (a developer's portfolio; the work shown is software)
    deal: hero triptych, nav nav-centre (dealt nav-cards: no photographs for its cards), close close-word,
@@ -13,16 +13,17 @@ import { CODE, WINDOW } from "./fragments";
    effect: grain-gradient, the one [data-visual] frame in #stack (held still), behind the four tools and their lines
    moments: none. pinned-chapters in #build was cut in critique round 3: two pinned screens gave the side
    project more room than the job, so the build is now one screen of three steps
+   work: a picture per project (gladcrew.com's sign-in screen; a labelled drawing of Ayo Wrap, never real data)
    order: the job first (Work, Experience) and the side project after it; About and the awards live in Experience,
    so no screen sits half empty, and the stand-in Jakarta photograph went with them */
 
 const css = (o: Record<string, string | number>) => o as CSSProperties;
 
 const stack = [
-  { id: "react", name: "React", side: "Frontend", line: "With Next.js and Redux, for web apps since 2021." },
-  { id: "angular", name: "Angular", side: "Frontend", line: "The second framework in my stack, beside React." },
-  { id: "typescript", name: "TypeScript", side: "Frontend and backend", line: "Alongside JavaScript, on both sides of the stack." },
-  { id: "nodejs", name: "Node.js", side: "Backend and desktop", line: "With Express and NestJS on servers, and Electron.js on the desktop." },
+  { id: "react", name: "React", side: "Since 2021", line: "At Weekend Inc. now; before that at Batam Software Digital, and with Redux at Glints Academy." },
+  { id: "angular", name: "Angular", side: "Frontend", line: "At Weekend Inc., since 2023." },
+  { id: "typescript", name: "TypeScript", side: "Frontend and tooling", line: "At Weekend Inc., and in Kode Bank Indonesia's build, schema and tests." },
+  { id: "nodejs", name: "Node.js", side: "Since 2022", line: "Socket.io and an Electron desktop app at Batam Software Digital; Express and NestJS on servers." },
 ];
 
 export default function Home() {
@@ -51,13 +52,13 @@ export default function Home() {
         <section className="hero hero--triptych" data-enter="" aria-labelledby="hero-h">
           <div className="wrap"><div className="hero-text grid hero__grid">
             <div className="span-5">
-              <h1 id="hero-h">Hi, I&rsquo;m Ardhi. I build frontends in Jakarta.</h1>
-              <p className="hero__lead">I&rsquo;ve been a frontend developer at Weekend Inc. since 2023, building the Ayo Toko and Ayo Mitra SRC apps in React, Angular and TypeScript. I work in UTC+7 and I&rsquo;m open to full-time remote roles.</p>
+              <h1 id="hero-h">Frontend developer, React and Angular. Remote from Jakarta (UTC+7).</h1>
+              <p className="hero__lead">I&rsquo;m Ardhi. I&rsquo;ve been a frontend developer at Weekend Inc. since 2023, building the Ayo Toko and Ayo Mitra SRC apps in React, Angular and TypeScript. I work in UTC+7 and I&rsquo;m open to full-time remote roles.</p>
               <div className="btn-row hero__actions"><a className="btn btn--primary" href={EMAIL}>Email me about a role<Arrow /></a></div>
               <CopyEmail address={footer.address} labels={footer.copy} />
               <p className="hero__links"><a className="link" href={GITHUB}>GitHub</a><a className="link" href={LINKEDIN}>LinkedIn</a><a className="link" href={CV}>CV</a></p>
             </div>
-            <div className="ly-collage span-6 start-7" data-pause-label="the hero pieces" role="img" aria-label="Pieces of the work: Ayo Wrap in words, the Kode Bank Indonesia JSON and a payout form that reads it, then the stack, the time zone and the job at Weekend Inc.">
+            <div className="ly-collage span-6 start-7" data-pause-label="the hero pieces" role="img" aria-label="Pieces of the work: Ayo Wrap in words, the Kode Bank Indonesia JSON and a payout form that reads it, then two awards from 2021 and the job at Weekend Inc.">
               <div className="ly-collage__set is-on">
                 <div className="ly-piece pc-card pc-wrap" style={css({ left: "4%", top: "0%", width: "48%", height: "50%" })}>
                   <small>Ayo Toko app</small>
@@ -99,18 +100,10 @@ export default function Home() {
                 </div>
               </div>
               <div className="ly-collage__set" aria-hidden="true">
-                <div className="ly-piece pc-card pc-icons" style={css({ left: "4%", top: "0%", width: "48%" })}>
-                  {/* eslint-disable @next/next/no-img-element */}
-                  <span><img data-icon="react" src="assets/icons/react.svg" alt="" width={24} height={24} loading="lazy" />React</span>
-                  <span><img data-icon="angular" src="assets/icons/angular.svg" alt="" width={24} height={24} loading="lazy" />Angular</span>
-                  <span><img data-icon="typescript" src="assets/icons/typescript.svg" alt="" width={24} height={24} loading="lazy" />TypeScript</span>
-                  <span><img data-icon="nodejs" src="assets/icons/nodejs.svg" alt="" width={24} height={24} loading="lazy" />Node.js</span>
-                  {/* eslint-enable @next/next/no-img-element */}
-                </div>
-                <div className="ly-piece pc-card" style={css({ left: "58%", top: "14%", width: "38%" })}>
-                  <b>Jakarta</b>
-                  <strong className="pc-big">UTC+7</strong>
-                  <span className="lbl">WIB, no daylight saving</span>
+                <div className="ly-piece pc-card" style={css({ left: "4%", top: "4%", width: "52%" })}>
+                  <b>Two awards in 2021</b>
+                  <span className="ln"><span>Best Product Showcase Team</span><em>Glints</em></span>
+                  <span className="ln"><span>Best Project</span><em>Elective</em></span>
                 </div>
                 <div className="ly-piece pc-card pc-job" style={css({ left: "48%", top: "62%", width: "48%", height: "34%" })}>
                   <b>Weekend Inc.</b>
@@ -122,7 +115,7 @@ export default function Home() {
           </div></div>
         </section>
 
-        <section className="section" id="work" style={css({ "--hm": 2 })} aria-labelledby="work-h">
+        <section className="section" id="work" aria-labelledby="work-h">
           <div className="wrap">
             <div className="section-head">
               <h2 id="work-h">What I&rsquo;ve built</h2>
@@ -134,7 +127,13 @@ export default function Home() {
                   <h3>{p.title}</h3>
                   <p>{p.blurb}</p>
                   {p.link && <a className="link" href={p.link}>Open the site</a>}
-                  <div className="panel"><div className="dg" data-diagram={JSON.stringify(p.diagram)}></div></div>
+                  <figure className="work__visual">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {p.image ? <img src={p.image} alt={p.alt} width={1280} height={800} loading="lazy" />
+                      : p.mock ? <div className="panel work__mock" role="img" aria-label={`A drawing of ${p.short}: ${p.caption ?? ""}`} dangerouslySetInnerHTML={{ __html: MOCKS[p.mock] }} />
+                      : <div className="panel"><div className="dg" data-diagram={JSON.stringify(p.diagram)}></div></div>}
+                    {p.caption && <figcaption className="muted">{p.caption}</figcaption>}
+                  </figure>
                 </article>
               ))}
             </div>
@@ -149,7 +148,7 @@ export default function Home() {
                 <h2 id="experience-h">Where I&rsquo;ve worked. <span className="muted">First code in 2021.</span></h2>
                 <ul className="rows">
                   <li><span className="rows__name">Frontend Developer, Weekend Inc.</span><p>New features for the Ayo Toko and Ayo Mitra SRC apps, built with stakeholders and UI/UX designers. Jakarta.</p><span className="rows__value">Sep 2023 to now</span></li>
-                  <li><span className="rows__name">Freelance Frontend Developer, Gladcrew</span><p>A web platform for influencer marketing: KOLs, campaigns, sample shipments and rewards.</p></li>
+                  <li><span className="rows__name">Frontend Developer, Gladcrew</span><p>A web platform for influencer marketing: KOLs, campaigns, sample shipments and rewards.</p><span className="rows__value rows__value--kind">Freelance</span></li>
                   <li><span className="rows__name">Software Engineer, Batam Software Digital</span><p>A React and Node.js web app with real-time Socket.io, and an Electron desktop app that tracks bank account mutations. Batam.</p><span className="rows__value">Jan to Aug 2022</span></li>
                   <li><span className="rows__name">Frontend Developer Trainee, Glints Academy</span><p>Sweethome, which won Best Product Showcase Team in Batch 16, and See Event, in React with Redux, Axios and Sass-customised Bootstrap.</p><span className="rows__value">Dec 2021 to Mar 2022</span></li>
                   <li><span className="rows__name">UI/UX Designer Trainee, Elective x AmmanMineral</span><p>A WhatsApp redesign in Figma and FigJam, from user feedback. It won Best Project.</p><span className="rows__value">Sep to Oct 2021</span></li>
@@ -179,7 +178,7 @@ export default function Home() {
         <section className="section" id="stack" aria-labelledby="stack-h">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="stack-h">What I work with: React, Angular, TypeScript and Node.js. <span className="muted">Also HTML, CSS, Sass, Bootstrap, Git and Figma.</span></h2>
+              <h2 id="stack-h">Where I&rsquo;ve used my stack. <span className="muted">Also HTML, CSS, Sass, Bootstrap, Git and Figma.</span></h2>
             </div>
             <div className="frame st-frame fill" data-visual="" data-fx="grain-gradient" data-fx-seed="7" data-fx-params='{"grainMotion":0,"speed":0}' data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}'>
               <ul className="ui st-list">

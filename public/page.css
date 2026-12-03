@@ -68,10 +68,7 @@
 }
 
 /* work: one panel height for the card pair */
-#work .panel { --p-h: 336px; }
-@media (min-width: 640px) and (max-width: 1023px) { #work .panel { --p-h: 440px; } }
 /* a phone: two screens, one card each; the gap between the cards is the screen's padding, so card two starts on screen two as a section would */
-@media (max-width: 639px) { #work .panel { --p-h: 372px; } #work .card:nth-child(2) .panel { --p-h: 505px; } #work .grid { row-gap: calc(var(--padt) + var(--padb) + var(--bar)); } }
 
 /* stack: the four tools on the one effect frame, each with what it does in the work */
 .st-frame { position: relative; margin-top: var(--s-7); border-radius: var(--r-lg); overflow: hidden; flex-direction: column; align-items: stretch; justify-content: center; }
@@ -193,3 +190,38 @@
 /* the highlighted line of the dataset code keeps body-ink contrast on its tint */
 .app .ui-code__ln.is-mark { color: var(--u-ink); }
 .nowrap { white-space: nowrap; }
+/* critique round 5 */
+/* the hero text column sits in the middle of the first screen, level with the collage */
+@media (min-width: 1024px) { .hero--triptych .hero__grid > :first-child { align-self: center; } }
+.hero--triptych .ly-collage .pc-big { overflow-wrap: anywhere; }
+/* work: the text grows, the picture sits at the foot, so the two pictures line up across the row */
+#work .card { display: flex; flex-direction: column; }
+#work .card > .link { align-self: flex-start; }
+#work .work__visual { margin: auto 0 0; padding-top: var(--s-5); display: grid; gap: var(--s-3); }
+#work .work__visual > img, #work .work__visual > .panel { width: 100%; aspect-ratio: 16 / 10; height: auto; border-radius: var(--r-3, 12px); border: 1px solid var(--line); object-fit: cover; object-position: top; background: #f8f9fb; }
+#work .work__visual figcaption { font-size: var(--t-small, 14px); }
+/* the Ayo Wrap drawing: three story screens, shapes only */
+.work__mock { display: grid; place-items: center; overflow: hidden; }
+.wm { display: flex; gap: 4%; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 6% 6%; }
+.wm__phone { flex: 0 0 26%; aspect-ratio: 9 / 18; border-radius: 14px; padding: 8% 7%; display: flex; flex-direction: column; gap: 6%; box-shadow: 0 10px 30px -12px rgb(30 40 60 / .35); container-type: inline-size; }
+.wm__phone--1 { background: var(--p-accent); color: #fff; transform: translateY(6%); }
+.wm__phone--2 { background: #fbfbfa; color: var(--ink); transform: scale(1.06); }
+.wm__phone--3 { background: #1d2733; color: #fff; transform: translateY(6%); }
+.wm__bars { display: flex; gap: 4px; }
+.wm__bars i { flex: 1; height: 3px; border-radius: 2px; background: currentColor; opacity: .3; }
+.wm__bars i.is-on { opacity: 1; }
+.wm small { font-size: max(9px, 8cqi); opacity: .85; }
+.wm strong { font: 500 max(13px, 15cqi)/1.05 var(--font-display); letter-spacing: -0.02em; }
+.wm__tap { margin-top: auto; font-size: max(9px, 7cqi); opacity: .8; }
+.wm__chart { display: flex; align-items: end; gap: 6%; height: 38%; }
+.wm__chart i { flex: 1; height: calc(var(--v) * 100%); border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--p-accent) 35%, #fff); }
+.wm__chart i:nth-child(4) { background: var(--p-accent); }
+.wm__line { height: 6px; border-radius: 3px; background: #e4e3df; }
+.wm__line--short { width: 60%; }
+.wm__btn { margin-top: auto; align-self: stretch; text-align: center; font-size: max(9px, 8cqi); padding: 6% 0; border-radius: 999px; background: #fff; color: #1d2733; }
+/* Gladcrew's freelance cell is a kind of work, not a date: set apart in the muted colour */
+.rows__value--kind { color: var(--muted); }
+/* the footer on a phone: the big name already says who, so the small logo goes */
+@media (max-width: 639px) { #contact .closing__links .nav__logo { display: none; } }
+/* work on a phone: the two cards follow each other with a normal gap, not a screen each */
+@media (max-width: 639px) { #work .grid { row-gap: var(--s-8); } main > #work { height: auto; } .wm__tap { display: none; } .wm { gap: 3%; } .wm__phone { flex-basis: 29%; } }

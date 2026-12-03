@@ -9,12 +9,16 @@ export type Project = {
   short: string;
   link?: string;
   blurb: string;
-  diagram: Record<string, unknown>;
+  image?: string;
+  mock?: string;
+  caption?: string;
+  alt?: string;
+  diagram?: Record<string, unknown>;
 };
 
 const DIR = join(process.cwd(), "content/projects");
 const ICONS = join(process.cwd(), "public/assets/icons");
-const KEYS = ["title", "short", "link", "diagram", "label", "icon", "alt"];
+const KEYS = ["title", "short", "link", "image", "mock", "caption", "diagram", "label", "icon", "alt"];
 
 type Node = { label: string; icon?: string };
 
@@ -65,8 +69,14 @@ export function parseProject(text: string, file: string, iconExists = (name: str
   }
 
   if (!meta.title) fail(0, '"title" is required');
-  if (meta.diagram !== "hub" && meta.diagram !== "tree") fail(0, '"diagram" must be hub or tree');
-  if (!parts.length) fail(0, '"parts" needs at least one "  - Label: icon" line');
+  const visual = meta.image ?? meta.mock;
+  if (!visual && meta.diagram !== "hub" && meta.diagram !== "tree") fail(0, '"diagram" must be hub or tree (or give "image" or "mock")');
+  if (meta.diagram && meta.diagram !== "hub" && meta.diagram !== "tree") fail(0, '"diagram" must be hub or tree');
+  if (meta.image && (!/^\w[\w./-]*\.(jpe?g|png|webp|avif)$/.test(meta.image) || meta.image.includes(".."))) fail(0, '"image" must be a relative path under public/, like work/gladcrew.jpg');
+  if (meta.image && !existsSync(join(process.cwd(), "public", meta.image))) fail(0, `"image" file public/${meta.image} is missing`);
+  if (meta.mock && !/^[a-z0-9-]+$/.test(meta.mock)) fail(0, '"mock" must be a fragment name like ayo-wrap');
+  if (meta.image && !meta.alt) fail(0, '"alt" is required with "image"');
+  if (meta.diagram && !parts.length) fail(0, '"parts" needs at least one "  - Label: icon" line');
   if (meta.link && !/^https?:\/\//.test(meta.link)) fail(0, '"link" must start with http:// or https://');
   const blurb = lines.slice(end + 1).join(" ").replace(/\s+/g, " ").trim();
   if (!blurb) fail(0, "the paragraph after the frontmatter is empty");
@@ -77,12 +87,12 @@ export function parseProject(text: string, file: string, iconExists = (name: str
   const names = parts.map((p) => p.label);
   const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
   const alt = meta.alt ?? `${centre.label} ${meta.diagram === "hub" ? "connects" : "branches into"} ${list}.`;
-  const diagram =
+  const diagram = !meta.diagram ? undefined :
     meta.diagram === "hub"
       ? { layout: "hub", motion: { pulse: "none" }, alt, center: centre, spokes: parts.map(ui) }
       : { layout: "tree", motion: { pulse: "none" }, alt, root: { ...centre, children: parts.map(ui) } };
 
-  return { slug: file.replace(/\.md$/, ""), title: meta.title, short, link: meta.link, blurb, diagram };
+  return { slug: file.replace(/\.md$/, ""), title: meta.title, short, link: meta.link, blurb, image: meta.image, mock: meta.mock, caption: meta.caption, alt: meta.alt, diagram };
 }
 
 export function loadProjects(): Project[] {
@@ -104,6 +114,9 @@ if (process.argv[1]?.endsWith("projects.ts")) {
   eq(parseProject(md("title: T\ndiagram: tree\nparts:\n  - A"), "t.md", ok).diagram, { layout: "tree", motion: { pulse: "none" }, alt: "T branches into A.", root: { label: "T", children: [{ label: "A" }] } });
   throws(() => parseProject(md("title: T\ndiagram: hub\nparts:\n  - A: nope"), "t.md", () => false), /t\.md:5: icon "nope" is missing/);
   throws(() => parseProject(md("title: T\ndiagram: pie\nparts:\n  - A"), "t.md", ok), /must be hub or tree/);
+  eq(parseProject(md("title: T\nmock: ayo-wrap\ncaption: C"), "t.md", ok).mock, "ayo-wrap");
+  throws(() => parseProject(md("title: T\nimage: ../x.jpg\nalt: A"), "t.md", ok), /relative path/);
+  throws(() => parseProject(md("title: T"), "t.md", ok), /give "image" or "mock"/);
   throws(() => parseProject(md("title: T\ncolour: red\ndiagram: hub\nparts:\n  - A"), "t.md", ok), /t\.md:3: unknown key "colour"/);
   throws(() => parseProject(md("title: T\ndiagram: hub\nparts:\n  - A", ""), "t.md", ok), /paragraph .* is empty/);
   console.log(`projects ok: ${projects.map((x) => x.slug).join(", ")}`);
