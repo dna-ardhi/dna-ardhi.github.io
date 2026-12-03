@@ -42,3 +42,6 @@ next-env.d.ts
 
 # brainstorming/plan docs stay local
 /docs/superpowers/
+
+# impeccable design-skill state stays local
+/.impeccable/
